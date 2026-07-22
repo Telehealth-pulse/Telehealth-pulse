@@ -1,0 +1,62 @@
+<section class="activity-card">
+
+  <div class="header">
+
+    <div>
+
+      <p>
+        AUDIT ACTIVITY
+      </p>
+
+      <h2>
+        Recent Activity
+      </h2>
+
+      <span>
+        Latest platform and administrator events
+      </span>
+
+    </div>
+
+    <button type="button">
+      View All
+    </button>
+
+  </div>
+
+
+  <div class="timeline">
+
+    <article
+      class="activity"
+      *ngFor="let activity of activities">
+
+      <div
+        class="activity-icon"
+        [ngClass]="activity.type">
+
+        {{ activity.icon }}
+
+      </div>
+
+      <div class="activity-content">
+
+        <h3>
+          {{ activity.title }}
+        </h3>
+
+        <p>
+          {{ activity.description }}
+        </p>
+
+        <span>
+          {{ activity.time }}
+        </span>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>

@@ -1,0 +1,73 @@
+<section class="stats-grid">
+
+  <article
+    class="stat-card"
+    *ngFor="let stat of stats"
+    [ngClass]="stat.type">
+
+    <div class="card-top">
+
+      <div class="stat-icon">
+
+        <svg
+          *ngIf="stat.type === 'appointments'"
+          viewBox="0 0 24 24">
+
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M16 3v4M8 3v4M3 10h18"></path>
+
+        </svg>
+
+        <svg
+          *ngIf="stat.type === 'patients'"
+          viewBox="0 0 24 24">
+
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+
+        </svg>
+
+        <svg
+          *ngIf="stat.type === 'reviews'"
+          viewBox="0 0 24 24">
+
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+
+        </svg>
+
+        <svg
+          *ngIf="stat.type === 'alerts'"
+          viewBox="0 0 24 24">
+
+          <path d="M10.3 2.9 1.8 17a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 2.9a2 2 0 0 0-3.4 0z"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+
+        </svg>
+
+      </div>
+
+      <span class="trend">
+        {{ stat.trend }}
+      </span>
+
+    </div>
+
+    <div class="stat-value">
+      {{ stat.value }}
+    </div>
+
+    <h3>
+      {{ stat.title }}
+    </h3>
+
+    <p>
+      {{ stat.description }}
+    </p>
+
+  </article>
+
+</section>

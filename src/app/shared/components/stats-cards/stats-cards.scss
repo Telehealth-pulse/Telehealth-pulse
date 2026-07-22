@@ -1,0 +1,333 @@
+﻿:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   VITALS PANEL
+========================================= */
+
+.vitals-panel {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.vitals-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+
+  color: #2563eb;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.vitals-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 17px;
+  font-weight: 750;
+
+  letter-spacing: -0.025em;
+}
+
+/* =========================================
+   VITAL CARDS GRID
+========================================= */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 14px;
+
+  width: 100%;
+}
+
+/* =========================================
+   VITAL CARD
+========================================= */
+
+.stat-card {
+  position: relative;
+
+  min-width: 0;
+  min-height: 138px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 16px;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fbfdff
+    );
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.025);
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.055);
+}
+
+/* CARD TOP ACCENTS */
+
+.stat-card:nth-child(1) {
+  border-top: 2px solid #fb7185;
+}
+
+.stat-card:nth-child(2) {
+  border-top: 2px solid #60a5fa;
+}
+
+.stat-card:nth-child(3) {
+  border-top: 2px solid #f59e0b;
+}
+
+.stat-card:nth-child(4) {
+  border-top: 2px solid #2dd4bf;
+}
+
+/* =========================================
+   ICON
+========================================= */
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 12px;
+
+  flex-shrink: 0;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.stat-icon svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 1.9;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HEART */
+
+.stat-icon.heart {
+  border-color: #ffe4e6;
+
+  background: #fff1f2;
+
+  color: #f43f5e;
+}
+
+/* BLOOD PRESSURE */
+
+.stat-icon.pressure {
+  border-color: #dbeafe;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+}
+
+/* TEMPERATURE */
+
+.stat-icon.temperature {
+  border-color: #fef3c7;
+
+  background: #fffbeb;
+
+  color: #d97706;
+}
+
+/* OXYGEN */
+
+.stat-icon.oxygen {
+  border-color: #ccfbf1;
+
+  background: #f0fdfa;
+
+  color: #0f766e;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.stat-heading {
+  width: 100%;
+}
+
+.stat-heading > span {
+  display: block;
+
+  overflow: hidden;
+
+  color: #64748b;
+
+  font-size: 9px;
+  font-weight: 650;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   VALUE
+========================================= */
+
+.stat-value {
+  display: flex;
+  align-items: baseline;
+
+  gap: 5px;
+
+  margin-top: 5px;
+}
+
+.stat-value strong {
+  color: #0f172a;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: -0.045em;
+}
+
+.stat-value span {
+  color: #64748b;
+
+  font-size: 8px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.stat-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: auto;
+
+  padding: 4px 8px;
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.stat-status.good {
+  background: #f0fdf4;
+
+  color: #15803d;
+}
+
+.stat-status.neutral {
+  background: #f0fdfa;
+
+  color: #0f766e;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 130px;
+  }
+
+}

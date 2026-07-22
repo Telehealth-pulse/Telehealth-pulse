@@ -1,0 +1,120 @@
+<section class="users-card">
+
+  <div class="header">
+
+    <div>
+
+      <p class="eyebrow">
+        PLATFORM USERS
+      </p>
+
+      <h2>
+        User Management
+      </h2>
+
+      <span>
+        Recently registered and active users
+      </span>
+
+    </div>
+
+    <button type="button">
+      Manage Users
+    </button>
+
+  </div>
+
+  <div class="table-wrapper">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th></th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let user of users">
+
+          <td>
+
+            <div class="user">
+
+              <div class="avatar">
+                {{ user.name.charAt(0) }}
+              </div>
+
+              <div>
+
+                <strong>
+                  {{ user.name }}
+                </strong>
+
+                <span>
+                  {{ user.email }}
+                </span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+          <td>
+
+            <span
+              class="role"
+              [ngClass]="user.role.toLowerCase()">
+
+              {{ user.role }}
+
+            </span>
+
+          </td>
+
+          <td>
+
+            <span
+              class="status"
+              [ngClass]="user.status.toLowerCase()">
+
+              {{ user.status }}
+
+            </span>
+
+          </td>
+
+          <td class="date">
+            {{ user.joined }}
+          </td>
+
+          <td>
+
+            <button
+              type="button"
+              class="view-button"
+              (click)="viewUser(user)">
+
+              View
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>

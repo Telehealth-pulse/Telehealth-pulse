@@ -1,0 +1,111 @@
+<section class="dashboard-card activity-card">
+
+  <div class="card-header">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 8v4l3 2"></path>
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+        </span>
+
+        RECENT ACTIVITY
+      </div>
+
+      <h2>Your Latest Activity</h2>
+      <p>Recent updates across your healthcare journey.</p>
+    </div>
+
+    <button
+      type="button"
+      class="text-button"
+      (click)="viewAll()">
+
+      View all
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+  </div>
+
+
+  <div class="activity-list">
+
+    @for (item of activities; track item.title; let last = $last) {
+
+      <article class="activity-item">
+
+        <div class="activity-rail">
+
+          <div
+            class="activity-icon"
+            [class.assessment]="item.type === 'assessment'"
+            [class.report]="item.type === 'report'"
+            [class.appointment]="item.type === 'appointment'"
+            [class.profile]="item.type === 'profile'">
+
+            @switch (item.type) {
+
+              @case ('assessment') {
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+              }
+
+              @case ('report') {
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 2h9l5 5v15H6z"></path>
+                  <path d="M14 2v6h6M9 13h6M9 17h6"></path>
+                </svg>
+              }
+
+              @case ('appointment') {
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M8 3v4M16 3v4M3 10h18"></path>
+                </svg>
+              }
+
+              @default {
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+              }
+
+            }
+
+          </div>
+
+          @if (!last) {
+            <div class="activity-line"></div>
+          }
+
+        </div>
+
+
+        <div class="activity-content">
+
+          <div class="activity-heading">
+
+            <h3>{{ item.title }}</h3>
+
+            <span>{{ item.time }}</span>
+
+          </div>
+
+          <p>{{ item.description }}</p>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

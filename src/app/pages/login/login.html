@@ -1,0 +1,594 @@
+<section class="auth-page">
+
+  <div class="auth-container">
+
+    <!-- =================================
+         LEFT — BRAND / PRODUCT STORY
+    ================================== -->
+
+    <div class="auth-showcase">
+
+      <div class="showcase-glow"></div>
+
+      <div class="showcase-content">
+
+        <div class="showcase-badge">
+
+          <span class="spark-icon">
+            ✦
+          </span>
+
+          Intelligent healthcare platform
+
+        </div>
+
+
+        <h1>
+
+          Smarter healthcare starts with
+
+          <span>
+            better information.
+          </span>
+
+        </h1>
+
+
+        <p class="showcase-description">
+
+          Understand your health, access intelligent
+          insights and stay connected with healthcare
+          through one secure platform.
+
+        </p>
+
+
+        <!-- MINI HEALTH UI -->
+
+        <div class="health-preview">
+
+          <div class="preview-top">
+
+            <div>
+
+              <span class="preview-label">
+                Your health today
+              </span>
+
+              <strong>
+                Looking good
+              </strong>
+
+            </div>
+
+
+            <div class="health-score">
+
+              <span>
+                87
+              </span>
+
+              <small>
+                Health Score
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="preview-items">
+
+            <div class="preview-item">
+
+              <span class="preview-icon teal">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    d="M12 21s-7-4.4-7-10
+                       a4 4 0 0 1 7-2.6
+                       A4 4 0 0 1 19 11
+                       c0 5.6-7 10-7 10Z">
+                  </path>
+
+                </svg>
+
+              </span>
+
+
+              <div>
+
+                <strong>
+                  AI Health Insights
+                </strong>
+
+                <small>
+                  Personalized health understanding
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="preview-item">
+
+              <span class="preview-icon lavender">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    d="M12 3 5 6v5
+                       c0 4.8 2.9 8.1 7 10
+                       4.1-1.9 7-5.2 7-10V6l-7-3Z">
+                  </path>
+
+                  <path
+                    d="m9 12 2 2 4-4">
+                  </path>
+
+                </svg>
+
+              </span>
+
+
+              <div>
+
+                <strong>
+                  Secure Health Data
+                </strong>
+
+                <small>
+                  Privacy-first healthcare experience
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="preview-item">
+
+              <span class="preview-icon green">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    d="M16 21v-2
+                       a4 4 0 0 0-4-4H6
+                       a4 4 0 0 0-4 4v2">
+                  </path>
+
+                  <circle
+                    cx="9"
+                    cy="7"
+                    r="4">
+                  </circle>
+
+                  <path
+                    d="M22 21v-2
+                       a4 4 0 0 0-3-3.87">
+                  </path>
+
+                  <path
+                    d="M16 3.13
+                       a4 4 0 0 1 0 7.75">
+                  </path>
+
+                </svg>
+
+              </span>
+
+
+              <div>
+
+                <strong>
+                  Connected Care
+                </strong>
+
+                <small>
+                  Patients and professionals connected
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="showcase-note">
+
+          <span>
+
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true">
+
+              <path
+                d="M12 3 5 6v5
+                   c0 4.8 2.9 8.1 7 10
+                   4.1-1.9 7-5.2 7-10V6l-7-3Z">
+              </path>
+
+              <path
+                d="m9 12 2 2 4-4">
+              </path>
+
+            </svg>
+
+          </span>
+
+          Your healthcare information stays private
+          and protected.
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================
+         RIGHT — LOGIN
+    ================================== -->
+
+    <div class="auth-form-section">
+
+      <div class="auth-form-wrapper">
+
+        <div class="mobile-brand">
+
+          <span class="mobile-brand-icon">
+
+            <svg viewBox="0 0 24 24">
+
+              <path
+                d="M3 12h4l2-5 4 10 2-5h6">
+              </path>
+
+            </svg>
+
+          </span>
+
+          TeleHealth<span>Pulse</span>
+
+        </div>
+
+
+        <div class="form-heading">
+
+          <span class="form-eyebrow">
+            Welcome back
+          </span>
+
+          <h2>
+            Sign in to your account
+          </h2>
+
+          <p>
+            Access your health dashboard and continue
+            your healthcare journey.
+          </p>
+
+        </div>
+
+
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="onLogin()"
+          novalidate>
+
+
+          <!-- EMAIL -->
+
+          <div class="form-group">
+
+            <label for="login-email">
+
+              Email address
+
+            </label>
+
+
+            <div
+              class="input-wrapper"
+              [class.input-error]="
+                loginForm.controls.email.invalid &&
+                loginForm.controls.email.touched
+              ">
+
+              <span class="input-icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="14"
+                    rx="2">
+                  </rect>
+
+                  <path
+                    d="m3 7 9 6 9-6">
+                  </path>
+
+                </svg>
+
+              </span>
+
+
+              <input
+                id="login-email"
+                type="email"
+                formControlName="email"
+                placeholder="you@example.com"
+                autocomplete="email">
+
+            </div>
+
+
+            @if (
+              loginForm.controls.email.touched &&
+              loginForm.controls.email.hasError('required')
+            ) {
+
+              <span class="error-message">
+                Email address is required.
+              </span>
+
+            }
+
+
+            @if (
+              loginForm.controls.email.touched &&
+              loginForm.controls.email.hasError('email')
+            ) {
+
+              <span class="error-message">
+                Enter a valid email address.
+              </span>
+
+            }
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div class="form-group">
+
+            <div class="label-row">
+
+              <label for="login-password">
+
+                Password
+
+              </label>
+
+            </div>
+
+
+            <div
+              class="input-wrapper"
+              [class.input-error]="
+                loginForm.controls.password.invalid &&
+                loginForm.controls.password.touched
+              ">
+
+              <span class="input-icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <rect
+                    x="4"
+                    y="10"
+                    width="16"
+                    height="11"
+                    rx="2">
+                  </rect>
+
+                  <path
+                    d="M8 10V7
+                       a4 4 0 0 1 8 0v3">
+                  </path>
+
+                </svg>
+
+              </span>
+
+
+              <input
+                id="login-password"
+                [type]="
+                  showPassword()
+                    ? 'text'
+                    : 'password'
+                "
+                formControlName="password"
+                placeholder="Enter your password"
+                autocomplete="current-password">
+
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="
+                  showPassword()
+                    ? 'Hide password'
+                    : 'Show password'
+                ">
+
+                @if (!showPassword()) {
+
+                  <svg viewBox="0 0 24 24">
+
+                    <path
+                      d="M2 12s3.5-7 10-7
+                         10 7 10 7
+                         -3.5 7-10 7
+                         S2 12 2 12Z">
+                    </path>
+
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="3">
+                    </circle>
+
+                  </svg>
+
+                } @else {
+
+                  <svg viewBox="0 0 24 24">
+
+                    <path
+                      d="m3 3 18 18">
+                    </path>
+
+                    <path
+                      d="M10.6 10.6
+                         a2 2 0 0 0 2.8 2.8">
+                    </path>
+
+                    <path
+                      d="M9.9 4.2
+                         A10.8 10.8 0 0 1 12 4
+                         c6.5 0 10 8 10 8
+                         a16 16 0 0 1-2.1 3.1">
+                    </path>
+
+                    <path
+                      d="M6.6 6.6
+                         C3.5 8.5 2 12 2 12
+                         s3.5 8 10 8
+                         a9.7 9.7 0 0 0 4.1-.9">
+                    </path>
+
+                  </svg>
+
+                }
+
+              </button>
+
+            </div>
+
+
+            @if (
+              loginForm.controls.password.invalid &&
+              loginForm.controls.password.touched
+            ) {
+
+              <span class="error-message">
+                Password is required.
+              </span>
+
+            }
+
+          </div>
+
+
+          <!-- OPTIONS -->
+
+          <div class="form-options">
+
+            <label class="remember-option">
+
+              <input
+                type="checkbox"
+                formControlName="rememberMe">
+
+              <span class="custom-checkbox"></span>
+
+              Remember me
+
+            </label>
+
+
+            <a
+              href="#"
+              class="forgot-link">
+
+              Forgot password?
+
+            </a>
+
+          </div>
+
+
+          <!-- LOGIN BUTTON -->
+
+          <button
+            type="submit"
+            class="submit-button">
+
+            Sign In
+
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true">
+
+              <path d="M5 12h14"></path>
+
+              <path
+                d="m13 6 6 6-6 6">
+              </path>
+
+            </svg>
+
+          </button>
+
+        </form>
+
+
+        <div class="auth-divider">
+
+          <span></span>
+
+          <p>
+            New to TeleHealth Pulse?
+          </p>
+
+          <span></span>
+
+        </div>
+
+
+        <a
+          routerLink="/register"
+          class="create-account-button">
+
+          Create an account
+
+        </a>
+
+
+        <p class="medical-disclaimer">
+
+          TeleHealth Pulse supports healthcare decision-making
+          and does not replace professional medical advice.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

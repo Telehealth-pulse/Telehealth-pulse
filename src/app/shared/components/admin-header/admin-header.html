@@ -1,0 +1,60 @@
+<header class="admin-header">
+
+  <div class="welcome">
+
+    <p class="eyebrow">
+      ADMIN CONTROL CENTER
+    </p>
+
+    <h1>
+      Welcome, {{ adminName }}
+    </h1>
+
+    <p class="subtitle">
+      Monitor users, doctors, appointments,
+      AI activity and platform performance.
+    </p>
+
+  </div>
+
+  <div class="header-actions">
+
+    <div class="system-status">
+
+      <span class="status-dot"></span>
+
+      <div>
+        <strong>System Online</strong>
+        <small>All services operational</small>
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="notification-button">
+
+      🔔
+
+      <span class="notification-count">
+        4
+      </span>
+
+    </button>
+
+    <div class="admin-profile">
+
+      <div class="avatar">
+        AD
+      </div>
+
+      <div>
+        <strong>Administrator</strong>
+        <small>Last login: {{ lastLogin }}</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

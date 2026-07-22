@@ -1,0 +1,36 @@
+<section class="stats-grid">
+
+  <article
+    class="stat-card"
+    *ngFor="let stat of stats"
+    [ngClass]="stat.type">
+
+    <div class="top-row">
+
+      <div class="icon">
+        {{ stat.icon }}
+      </div>
+
+      <span class="change">
+        {{ stat.change }}
+      </span>
+
+    </div>
+
+    <h2>
+      {{ stat.value }}
+    </h2>
+
+    <p>
+      {{ stat.title }}
+    </p>
+
+    <div class="progress-line">
+
+      <span></span>
+
+    </div>
+
+  </article>
+
+</section>

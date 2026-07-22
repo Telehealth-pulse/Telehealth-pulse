@@ -1,0 +1,204 @@
+<section class="timeline-card">
+
+  <div class="timeline-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <span class="eyebrow-icon">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h10M4 18h7"></path>
+            <circle cx="19" cy="12" r="2"></circle>
+            <circle cx="16" cy="18" r="2"></circle>
+          </svg>
+
+        </span>
+
+        MEDICAL JOURNEY
+
+      </div>
+
+      <h2>Your Health Timeline</h2>
+
+      <p>
+        A chronological overview of your recent healthcare activity.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="view-button"
+      (click)="toggleTimeline()">
+
+      {{ showAll ? 'Show Less' : 'View Full Timeline' }}
+
+      <svg viewBox="0 0 24 24">
+
+        @if (showAll) {
+          <path d="m18 15-6-6-6 6"></path>
+        } @else {
+          <path d="m6 9 6 6 6-6"></path>
+        }
+
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <div class="timeline-list">
+
+    @for (
+      event of visibleEvents;
+      track event.id;
+      let last = $last
+    ) {
+
+      <article class="timeline-event">
+
+        <div class="date-column">
+
+          <strong>
+            {{ event.date }}
+          </strong>
+
+          <span>
+            {{ event.year }}
+          </span>
+
+        </div>
+
+
+        <div class="indicator-column">
+
+          <div
+            class="event-icon"
+            [class.assessment]="event.category === 'assessment'"
+            [class.report]="event.category === 'report'"
+            [class.appointment]="event.category === 'appointment'"
+            [class.medication]="event.category === 'medication'">
+
+            @switch (event.category) {
+
+              @case ('assessment') {
+
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+
+              }
+
+              @case ('report') {
+
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 2h9l5 5v15H6z"></path>
+                  <path d="M14 2v6h6M9 13h6M9 17h6"></path>
+                </svg>
+
+              }
+
+              @case ('appointment') {
+
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+
+              }
+
+              @default {
+
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 12h8"></path>
+                  <path d="M12 8v8"></path>
+                  <circle cx="12" cy="12" r="9"></circle>
+                </svg>
+
+              }
+
+            }
+
+          </div>
+
+          @if (!last) {
+            <div class="timeline-line"></div>
+          }
+
+        </div>
+
+
+        <div class="event-content">
+
+          <span
+            class="category"
+            [class.assessment]="event.category === 'assessment'"
+            [class.report]="event.category === 'report'"
+            [class.appointment]="event.category === 'appointment'"
+            [class.medication]="event.category === 'medication'">
+
+            {{ event.category }}
+
+          </span>
+
+          <h3>
+            {{ event.title }}
+          </h3>
+
+          <p>
+            {{ event.description }}
+          </p>
+
+
+          <div class="provider">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3"></circle>
+              <path d="M6 19a6 6 0 0 1 12 0"></path>
+            </svg>
+
+            {{ event.doctor }}
+
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+
+  <div class="timeline-insight">
+
+    <div class="insight-icon">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M4 16l5-5 4 4 7-8"></path>
+        <path d="M15 7h5v5"></path>
+      </svg>
+
+    </div>
+
+    <div>
+
+      <strong>
+        Positive health progress
+      </strong>
+
+      <p>
+        Your recent health activity shows consistent monitoring
+        and regular follow-up care.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>

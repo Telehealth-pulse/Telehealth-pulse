@@ -1,0 +1,59 @@
+.schedule-card {
+  height: 100%;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+}
+
+.header p {
+  margin: 0 0 5px;
+  color: #2563eb;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.header h2 {
+  margin: 0 0 20px;
+  color: #0f172a;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 65px 15px 1fr;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.time {
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.line {
+  position: relative;
+  border-left: 2px solid #e2e8f0;
+}
+
+.line span {
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  background: #14b8a6;
+  border-radius: 50%;
+}
+
+.schedule-item h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 11px;
+}
+
+.schedule-item p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 9px;
+}

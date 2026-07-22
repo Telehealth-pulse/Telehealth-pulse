@@ -1,0 +1,205 @@
+.system-card {
+  height: 100%;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(15, 23, 42, 0.05);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.header p {
+  margin: 0 0 5px;
+
+  color: #16a34a;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 20px;
+}
+
+.health-score {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 7px 10px;
+
+  border-radius: 20px;
+
+  background: #f0fdf4;
+  color: #15803d;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(34, 197, 94, 0.12);
+}
+
+.overall-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  margin-bottom: 10px;
+
+  border-radius: 12px;
+
+  background: #f0fdf4;
+}
+
+.overall-status strong,
+.overall-status span {
+  display: block;
+}
+
+.overall-status strong {
+  color: #166534;
+
+  font-size: 10px;
+}
+
+.overall-status div span {
+  margin-top: 4px;
+
+  color: #65a30d;
+
+  font-size: 8px;
+}
+
+.operational-badge {
+  padding: 5px 8px;
+
+  border-radius: 20px;
+
+  background: white;
+  color: #15803d;
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.service {
+  display: grid;
+
+  grid-template-columns:
+    40px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.service:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+}
+
+.service-info h3 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 10px;
+}
+
+.service-info p {
+  margin: 4px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 8px;
+}
+
+.service-status {
+  text-align: right;
+}
+
+.status,
+.service-status small {
+  display: block;
+}
+
+.status {
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.status.operational {
+  color: #16a34a;
+}
+
+.status.warning {
+  color: #d97706;
+}
+
+.status.offline {
+  color: #dc2626;
+}
+
+.service-status small {
+  margin-top: 4px;
+
+  color: #94a3b8;
+
+  font-size: 7px;
+}

@@ -1,0 +1,92 @@
+<section class="appointments-card">
+
+  <div class="section-header">
+
+    <div>
+      <p class="eyebrow">TODAY'S SCHEDULE</p>
+
+      <h2>Today's Appointments</h2>
+
+      <p class="subtitle">
+        Manage your scheduled consultations
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="view-all">
+
+      View All
+
+    </button>
+
+  </div>
+
+  <div class="appointments-list">
+
+    <article
+      class="appointment"
+      *ngFor="let appointment of appointments">
+
+      <div class="time">
+
+        <strong>
+          {{ appointment.time }}
+        </strong>
+
+        <span>
+          {{ appointment.type }}
+        </span>
+
+      </div>
+
+      <div class="avatar">
+
+        {{ appointment.initials }}
+
+      </div>
+
+      <div class="patient">
+
+        <h3>
+          {{ appointment.patient }}
+        </h3>
+
+        <p>
+          {{ appointment.age }} years •
+          {{ appointment.reason }}
+        </p>
+
+      </div>
+
+      <span
+        class="status"
+        [ngClass]="appointment.status.toLowerCase()">
+
+        {{ appointment.status }}
+
+      </span>
+
+      <button
+        *ngIf="appointment.status !== 'Completed'"
+        type="button"
+        class="consult-button"
+        (click)="startConsultation(appointment)">
+
+        Start
+
+      </button>
+
+      <span
+        *ngIf="appointment.status === 'Completed'"
+        class="completed-mark">
+
+        ✓ Done
+
+      </span>
+
+    </article>
+
+  </div>
+
+</section>

@@ -1,0 +1,107 @@
+<section class="dashboard-card alerts-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <span class="eyebrow-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+          </svg>
+        </span>
+
+        HEALTH MONITORING
+
+      </div>
+
+      <h2>Health Alerts</h2>
+
+      <p>Important updates about your health.</p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="text-button"
+      (click)="viewAll()">
+
+      View all
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <div class="alerts-list">
+
+    @for (alert of alerts; track alert.title) {
+
+      <article
+        class="alert-item"
+        [class.success]="alert.type === 'success'"
+        [class.warning]="alert.type === 'warning'"
+        [class.danger]="alert.type === 'danger'">
+
+        <div class="alert-icon">
+
+          @if (alert.type === 'success') {
+
+            <svg viewBox="0 0 24 24">
+              <path d="m5 12 4 4L19 6"></path>
+            </svg>
+
+          }
+
+          @if (alert.type === 'warning') {
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+              <path d="M10.3 3.7 2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.7 3.7a2 2 0 0 0-3.4 0Z"></path>
+            </svg>
+
+          }
+
+          @if (alert.type === 'danger') {
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v5M12 16h.01"></path>
+            </svg>
+
+          }
+
+        </div>
+
+
+        <div class="alert-content">
+
+          <div class="alert-heading">
+
+            <h3>{{ alert.title }}</h3>
+
+            <span>{{ alert.time }}</span>
+
+          </div>
+
+          <p>
+            {{ alert.message }}
+          </p>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

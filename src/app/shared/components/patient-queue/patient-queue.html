@@ -1,0 +1,75 @@
+<section class="queue-card">
+
+  <div class="queue-header">
+
+    <div>
+
+      <p class="eyebrow">
+        LIVE QUEUE
+      </p>
+
+      <h2>
+        Patient Queue
+      </h2>
+
+    </div>
+
+    <div class="live">
+
+      <span></span>
+
+      LIVE
+
+    </div>
+
+  </div>
+
+  <div
+    class="queue-item"
+    *ngFor="let patient of patients">
+
+    <div class="token">
+
+      #{{ patient.token }}
+
+    </div>
+
+    <div class="patient-info">
+
+      <h3>
+        {{ patient.name }}
+      </h3>
+
+      <p>
+        {{ patient.reason }}
+      </p>
+
+      <small>
+        Waiting {{ patient.waitingTime }}
+      </small>
+
+    </div>
+
+    <div class="queue-actions">
+
+      <span
+        class="priority"
+        [ngClass]="patient.priority.toLowerCase()">
+
+        {{ patient.priority }}
+
+      </span>
+
+      <button
+        type="button"
+        (click)="callPatient(patient)">
+
+        Call
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

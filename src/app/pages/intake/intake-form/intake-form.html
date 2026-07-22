@@ -1,0 +1,763 @@
+<div class="assessment-page">
+
+  <!-- PAGE HEADER -->
+
+  <header class="assessment-header">
+
+    <div class="header-copy">
+
+      <div class="ai-label">
+
+        <span class="ai-label-icon">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+            <circle cx="12" cy="12" r="4"></circle>
+          </svg>
+
+        </span>
+
+        AI HEALTH ASSESSMENT
+
+      </div>
+
+      <h1>
+        Tell us how you're feeling
+      </h1>
+
+      <p>
+        Share your symptoms and health information to receive
+        an AI-assisted preliminary health assessment.
+      </p>
+
+    </div>
+
+
+    <div class="security-badge">
+
+      <span class="security-icon">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+
+      </span>
+
+      <div>
+        <strong>Secure Assessment</strong>
+        <span>Your health data is protected</span>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- PROGRESS -->
+
+  <section class="assessment-progress">
+
+    <div class="progress-step active">
+
+      <div class="step-number">
+        1
+      </div>
+
+      <div>
+        <strong>Personal Information</strong>
+        <span>Basic health details</span>
+      </div>
+
+    </div>
+
+
+    <div class="progress-line"></div>
+
+
+    <div class="progress-step">
+
+      <div class="step-number">
+        2
+      </div>
+
+      <div>
+        <strong>Symptoms</strong>
+        <span>Tell us what you feel</span>
+      </div>
+
+    </div>
+
+
+    <div class="progress-line"></div>
+
+
+    <div class="progress-step">
+
+      <div class="step-number">
+        3
+      </div>
+
+      <div>
+        <strong>Health Context</strong>
+        <span>Medical background</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN LAYOUT -->
+
+  <div class="assessment-layout">
+
+
+    <!-- FORM -->
+
+    <main class="assessment-card">
+
+      <form
+        [formGroup]="intakeForm"
+        (ngSubmit)="onSubmitForm()">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="form-section">
+
+          <div class="section-heading">
+
+            <div class="section-icon">
+
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20a7 7 0 0 1 14 0"></path>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Personal Information
+              </h2>
+
+              <p>
+                Provide your basic information for the assessment.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="form-grid">
+
+            <!-- FULL NAME -->
+
+            <div class="field-group">
+
+              <label for="fullName">
+                Full Name
+                <span>*</span>
+              </label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid]="
+                  intakeForm.controls.fullName.invalid &&
+                  intakeForm.controls.fullName.touched
+                ">
+
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+
+                <input
+                  id="fullName"
+                  type="text"
+                  formControlName="fullName"
+                  placeholder="Enter your full name">
+
+              </div>
+
+              @if (
+                intakeForm.controls.fullName.invalid &&
+                intakeForm.controls.fullName.touched
+              ) {
+
+                <span class="field-error">
+                  Full name is required.
+                </span>
+
+              }
+
+            </div>
+
+
+            <!-- AGE -->
+
+            <div class="field-group">
+
+              <label for="age">
+                Age
+                <span>*</span>
+              </label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid]="
+                  intakeForm.controls.age.invalid &&
+                  intakeForm.controls.age.touched
+                ">
+
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+
+                <input
+                  id="age"
+                  type="number"
+                  formControlName="age"
+                  placeholder="Your age">
+
+              </div>
+
+              @if (
+                intakeForm.controls.age.invalid &&
+                intakeForm.controls.age.touched
+              ) {
+
+                <span class="field-error">
+                  Age is required.
+                </span>
+
+              }
+
+            </div>
+
+
+            <!-- GENDER -->
+
+            <div class="field-group">
+
+              <label for="gender">
+                Gender
+                <span>*</span>
+              </label>
+
+              <div
+                class="select-wrapper"
+                [class.invalid]="
+                  intakeForm.controls.gender.invalid &&
+                  intakeForm.controls.gender.touched
+                ">
+
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+
+                <select
+                  id="gender"
+                  formControlName="gender">
+
+                  <option value="">
+                    Select gender
+                  </option>
+
+                  <option value="Male">
+                    Male
+                  </option>
+
+                  <option value="Female">
+                    Female
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+
+                </select>
+
+              </div>
+
+              @if (
+                intakeForm.controls.gender.invalid &&
+                intakeForm.controls.gender.touched
+              ) {
+
+                <span class="field-error">
+                  Please select your gender.
+                </span>
+
+              }
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="field-group">
+
+              <label for="phone">
+                Phone Number
+                <span>*</span>
+              </label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid]="
+                  intakeForm.controls.phone.invalid &&
+                  intakeForm.controls.phone.touched
+                ">
+
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M5 4h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z">
+                  </path>
+                </svg>
+
+                <input
+                  id="phone"
+                  type="tel"
+                  formControlName="phone"
+                  placeholder="Enter phone number">
+
+              </div>
+
+              @if (
+                intakeForm.controls.phone.invalid &&
+                intakeForm.controls.phone.touched
+              ) {
+
+                <span class="field-error">
+                  Phone number is required.
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- SYMPTOMS -->
+
+        <section class="form-section">
+
+          <div class="section-heading">
+
+            <div class="section-icon ai">
+
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Describe Your Symptoms
+              </h2>
+
+              <p>
+                Give as much detail as possible to improve the assessment.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="field-group full-width">
+
+            <label for="symptoms">
+
+              What symptoms are you experiencing?
+
+              <span>*</span>
+
+            </label>
+
+            <textarea
+              id="symptoms"
+              rows="5"
+              formControlName="symptoms"
+              [class.invalid-field]="
+                intakeForm.controls.symptoms.invalid &&
+                intakeForm.controls.symptoms.touched
+              "
+              placeholder="Example: I have had a headache, mild fever and fatigue since yesterday...">
+            </textarea>
+
+            <div class="textarea-footer">
+
+              <span>
+                Include location, intensity and anything that makes it better or worse.
+              </span>
+
+            </div>
+
+            @if (
+              intakeForm.controls.symptoms.invalid &&
+              intakeForm.controls.symptoms.touched
+            ) {
+
+              <span class="field-error">
+                Please describe your symptoms.
+              </span>
+
+            }
+
+          </div>
+
+
+          <!-- QUICK SYMPTOMS -->
+
+          <div class="common-symptoms">
+
+            <span class="common-label">
+              Common symptoms
+            </span>
+
+            <div class="symptom-chips">
+
+              @for (
+                symptom of commonSymptoms;
+                track symptom
+              ) {
+
+                <button
+                  type="button"
+                  class="symptom-chip"
+                  (click)="addSymptom(symptom)">
+
+                  <span>+</span>
+
+                  {{ symptom }}
+
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <!-- DURATION -->
+
+          <div class="field-group duration-field">
+
+            <label for="duration">
+
+              How long have you had these symptoms?
+
+              <span>*</span>
+
+            </label>
+
+            <div
+              class="input-wrapper"
+              [class.invalid]="
+                intakeForm.controls.duration.invalid &&
+                intakeForm.controls.duration.touched
+              ">
+
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+
+              <input
+                id="duration"
+                type="text"
+                formControlName="duration"
+                placeholder="Example: 3 days">
+
+            </div>
+
+            @if (
+              intakeForm.controls.duration.invalid &&
+              intakeForm.controls.duration.touched
+            ) {
+
+              <span class="field-error">
+                Symptom duration is required.
+              </span>
+
+            }
+
+          </div>
+
+        </section>
+
+
+        <!-- MEDICAL HISTORY -->
+
+        <section class="form-section last">
+
+          <div class="section-heading">
+
+            <div class="section-icon">
+
+              <svg viewBox="0 0 24 24">
+                <path d="M6 3h12v18H6z"></path>
+                <path d="M9 8h6M9 12h6M9 16h4"></path>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Medical Context
+              </h2>
+
+              <p>
+                Optional information that may help provide better context.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="field-group full-width">
+
+            <label for="medicalHistory">
+              Relevant Medical History
+              <small>Optional</small>
+            </label>
+
+            <textarea
+              id="medicalHistory"
+              rows="4"
+              formControlName="medicalHistory"
+              placeholder="Mention existing conditions, allergies, medications, previous surgeries, or other relevant information...">
+            </textarea>
+
+          </div>
+
+        </section>
+
+
+        <!-- FORM FOOTER -->
+
+        <div class="form-footer">
+
+          <div class="privacy-note">
+
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+
+            <span>
+              Your information is securely processed and used only
+              for your health assessment.
+            </span>
+
+          </div>
+
+
+          <button
+            class="analyze-button"
+            type="submit"
+            [disabled]="isAnalyzing">
+
+            @if (isAnalyzing) {
+
+              <span class="spinner"></span>
+
+              Analyzing...
+
+            } @else {
+
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+
+              Analyze Symptoms with AI
+
+              <svg viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </main>
+
+
+    <!-- AI INFORMATION SIDEBAR -->
+
+    <aside class="assessment-sidebar">
+
+
+      <!-- AI CARD -->
+
+      <section class="ai-card">
+
+        <div class="ai-orb">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+            <circle cx="12" cy="12" r="4"></circle>
+          </svg>
+
+        </div>
+
+        <span class="ai-badge">
+          AI POWERED
+        </span>
+
+        <h3>
+          Intelligent Health Assessment
+        </h3>
+
+        <p>
+          Our AI evaluates the information you provide to help
+          identify potential risk patterns and appropriate next steps.
+        </p>
+
+      </section>
+
+
+      <!-- HOW IT WORKS -->
+
+      <section class="info-card">
+
+        <h3>
+          How it works
+        </h3>
+
+        <div class="process-list">
+
+          <div class="process-item">
+
+            <span class="process-number">
+              1
+            </span>
+
+            <div>
+              <strong>Describe your health</strong>
+              <p>
+                Share your symptoms and relevant medical context.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="process-line"></div>
+
+
+          <div class="process-item">
+
+            <span class="process-number">
+              2
+            </span>
+
+            <div>
+              <strong>AI-assisted analysis</strong>
+              <p>
+                Your information is evaluated for health risk patterns.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="process-line"></div>
+
+
+          <div class="process-item">
+
+            <span class="process-number">
+              3
+            </span>
+
+            <div>
+              <strong>Receive triage guidance</strong>
+              <p>
+                Review urgency level and recommended next steps.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- DISCLAIMER -->
+
+      <section class="notice-card">
+
+        <div class="notice-icon">
+
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5M12 16h.01"></path>
+          </svg>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Important
+          </strong>
+
+          <p>
+            This assessment does not replace professional medical
+            diagnosis or emergency care.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECURITY -->
+
+      <section class="secure-card">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+
+        <div>
+          <strong>
+            Privacy-focused
+          </strong>
+
+          <span>
+            Designed with secure healthcare data handling in mind.
+          </span>
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</div>

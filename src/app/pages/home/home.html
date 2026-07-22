@@ -1,0 +1,846 @@
+<div class="landing-page">
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <div class="hero-glow hero-glow-left"></div>
+    <div class="hero-glow hero-glow-right"></div>
+
+    <div class="container hero-container">
+
+      <!-- LEFT -->
+
+      <div class="hero-content fade-up">
+
+        <div class="eyebrow">
+          <span class="eyebrow-icon">✦</span>
+          AI-powered healthcare intelligence
+        </div>
+
+        <h1>
+          Smarter Healthcare.
+          <span>Powered by Intelligence.</span>
+        </h1>
+
+        <p class="hero-description">
+          A smarter way to understand your health, connect with care,
+          and make confident healthcare decisions — powered by
+          intelligent clinical insights.
+        </p>
+
+        <div class="hero-actions">
+
+          <button
+            class="btn btn-primary hero-primary"
+            type="button"
+            (click)="goToRegister()">
+
+            Get Started Free
+
+            <span class="arrow">
+              →
+            </span>
+
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            type="button"
+            (click)="scrollToSection('features')">
+
+            Explore Platform
+
+          </button>
+
+        </div>
+
+        <div class="hero-trust">
+
+          <div class="avatar-stack">
+
+            <div class="avatar">JD</div>
+            <div class="avatar">AK</div>
+            <div class="avatar">MR</div>
+
+          </div>
+
+          <div class="trust-copy">
+
+            <div class="trust-rating">
+              ★★★★★
+            </div>
+
+            <span>
+              Trusted by patients and healthcare professionals
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT / DASHBOARD PREVIEW -->
+
+      <div class="dashboard-visual">
+
+        <div class="dashboard-window gentle-float">
+
+          <!-- HEADER -->
+
+          <div class="preview-header">
+
+            <div>
+
+              <span class="preview-label">
+                Health overview
+              </span>
+
+              <h3>
+                Good morning, Alex
+              </h3>
+
+            </div>
+
+            <div class="preview-avatar">
+              A
+            </div>
+
+          </div>
+
+
+          <!-- HEALTH SCORE -->
+
+          <div class="health-score-card">
+
+            <div class="score-copy">
+
+              <div class="score-label">
+
+                <span class="score-icon">
+                  ✦
+                </span>
+
+                AI Health Score
+
+              </div>
+
+              <div class="score-value">
+
+                87
+
+                <span>
+                  /100
+                </span>
+
+              </div>
+
+              <p>
+                Your health indicators look great today.
+              </p>
+
+            </div>
+
+
+            <div class="score-ring">
+
+              <svg viewBox="0 0 100 100">
+
+                <circle
+                  class="ring-background"
+                  cx="50"
+                  cy="50"
+                  r="40">
+                </circle>
+
+                <circle
+                  class="ring-progress"
+                  cx="50"
+                  cy="50"
+                  r="40">
+                </circle>
+
+              </svg>
+
+              <div class="ring-content">
+
+                <strong>
+                  87
+                </strong>
+
+                <span>
+                  Excellent
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- VITAL CARDS -->
+
+          <div class="vitals-grid">
+
+            <article class="vital-card">
+
+              <div class="vital-icon heart-icon">
+                ♥
+              </div>
+
+              <div>
+
+                <span>
+                  Heart Rate
+                </span>
+
+                <strong>
+                  72
+                  <small>
+                    BPM
+                  </small>
+                </strong>
+
+              </div>
+
+              <span class="status-dot">
+                Normal
+              </span>
+
+            </article>
+
+
+            <article class="vital-card">
+
+              <div class="vital-icon pressure-icon">
+                +
+              </div>
+
+              <div>
+
+                <span>
+                  Blood Pressure
+                </span>
+
+                <strong>
+                  120/80
+                </strong>
+
+              </div>
+
+              <span class="status-dot">
+                Optimal
+              </span>
+
+            </article>
+
+          </div>
+
+
+          <!-- AI INSIGHT -->
+
+          <div class="ai-insight">
+
+            <div class="ai-icon">
+              ✦
+            </div>
+
+            <div class="ai-copy">
+
+              <div class="ai-title">
+
+                <strong>
+                  AI Health Insight
+                </strong>
+
+                <span>
+                  AI powered
+                </span>
+
+              </div>
+
+              <p>
+                Your recent health indicators are stable.
+                Keep maintaining your current activity and hydration routine.
+              </p>
+
+              <button
+                type="button"
+                (click)="goToLogin()">
+
+                View full insight →
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FLOATING ELEMENTS -->
+
+        <div class="floating-status status-secure">
+
+          <span class="floating-icon">
+            ✓
+          </span>
+
+          <div>
+
+            <strong>
+              Secure & Private
+            </strong>
+
+            <small>
+              Your data is protected
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <div class="floating-status status-ai">
+
+          <span class="floating-icon ai">
+            ✦
+          </span>
+
+          <div>
+
+            <strong>
+              AI Analysis
+            </strong>
+
+            <small>
+              Updated just now
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       TRUSTED STATS
+  ========================== -->
+
+  <section class="stats-section">
+
+    <div class="container stats-container">
+
+      <div class="stat">
+
+        <strong>
+          10K+
+        </strong>
+
+        <span>
+          Active Patients
+        </span>
+
+      </div>
+
+
+      <div class="stat-divider"></div>
+
+
+      <div class="stat">
+
+        <strong>
+          500+
+        </strong>
+
+        <span>
+          Healthcare Professionals
+        </span>
+
+      </div>
+
+
+      <div class="stat-divider"></div>
+
+
+      <div class="stat">
+
+        <strong>
+          98%
+        </strong>
+
+        <span>
+          Patient Satisfaction
+        </span>
+
+      </div>
+
+
+      <div class="stat-divider"></div>
+
+
+      <div class="stat">
+
+        <strong>
+          24/7
+        </strong>
+
+        <span>
+          Intelligent Support
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FEATURES
+  ========================== -->
+
+  <section
+    class="features-section section"
+    id="features">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-eyebrow">
+          Intelligent healthcare
+        </span>
+
+        <h2>
+          Everything you need for
+          <span>smarter healthcare</span>
+        </h2>
+
+        <p>
+          From intelligent health assessments to seamless clinical
+          collaboration, TeleHealth Pulse brings modern healthcare
+          into one secure platform.
+        </p>
+
+      </div>
+
+
+      <div class="features-grid">
+
+        <article class="feature-card">
+
+          <div class="feature-icon teal">
+            ✦
+          </div>
+
+          <h3>
+            AI Health Assessment
+          </h3>
+
+          <p>
+            Share your symptoms and health information through a
+            guided assessment designed to provide intelligent,
+            structured insights.
+          </p>
+
+          <a (click)="goToLogin()">
+            Start assessment
+            <span>→</span>
+          </a>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <div class="feature-icon lavender">
+            +
+          </div>
+
+          <h3>
+            Intelligent Triage
+          </h3>
+
+          <p>
+            AI-assisted triage helps prioritize care based on
+            symptoms and risk while keeping healthcare professionals
+            in control.
+          </p>
+
+          <a (click)="goToLogin()">
+            Explore triage
+            <span>→</span>
+          </a>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <div class="feature-icon green">
+            ✓
+          </div>
+
+          <h3>
+            Connected Health Records
+          </h3>
+
+          <p>
+            Keep assessments, medical history and consultations
+            organized in one secure place for a more connected
+            healthcare experience.
+          </p>
+
+          <a (click)="goToLogin()">
+            Learn more
+            <span>→</span>
+          </a>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       HOW IT WORKS
+  ========================== -->
+
+  <section
+    class="how-section section"
+    id="how-it-works">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-eyebrow">
+          Simple by design
+        </span>
+
+        <h2>
+          Better care in
+          <span>four simple steps</span>
+        </h2>
+
+        <p>
+          TeleHealth Pulse simplifies the journey from symptoms
+          to meaningful healthcare guidance.
+        </p>
+
+      </div>
+
+
+      <div class="steps-grid">
+
+        <article class="step">
+
+          <span class="step-number">
+            01
+          </span>
+
+          <div class="step-icon">
+            +
+          </div>
+
+          <h3>
+            Create your profile
+          </h3>
+
+          <p>
+            Set up your secure health profile and keep your
+            essential information organized.
+          </p>
+
+        </article>
+
+
+        <div class="step-line"></div>
+
+
+        <article class="step">
+
+          <span class="step-number">
+            02
+          </span>
+
+          <div class="step-icon">
+            ✓
+          </div>
+
+          <h3>
+            Complete assessment
+          </h3>
+
+          <p>
+            Tell us about your symptoms through a simple,
+            guided health assessment.
+          </p>
+
+        </article>
+
+
+        <div class="step-line"></div>
+
+
+        <article class="step">
+
+          <span class="step-number">
+            03
+          </span>
+
+          <div class="step-icon ai">
+            ✦
+          </div>
+
+          <h3>
+            AI-assisted analysis
+          </h3>
+
+          <p>
+            Your information is structured into useful insights
+            to support smarter triage.
+          </p>
+
+        </article>
+
+
+        <div class="step-line"></div>
+
+
+        <article class="step">
+
+          <span class="step-number">
+            04
+          </span>
+
+          <div class="step-icon">
+            →
+          </div>
+
+          <h3>
+            Get the right care
+          </h3>
+
+          <p>
+            Connect with healthcare workflows based on your
+            assessment and level of urgency.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       AI SECTION
+  ========================== -->
+
+  <section
+    class="ai-section section"
+    id="ai-healthcare">
+
+    <div class="container ai-container">
+
+      <div class="ai-visual">
+
+        <div class="ai-orb">
+          ✦
+        </div>
+
+        <div class="insight-card insight-one">
+
+          <span>
+            Health pattern
+          </span>
+
+          <strong>
+            Stable
+          </strong>
+
+          <small>
+            No significant change detected
+          </small>
+
+        </div>
+
+
+        <div class="insight-card insight-two">
+
+          <span>
+            Smart triage
+          </span>
+
+          <strong>
+            Low Risk
+          </strong>
+
+          <small>
+            Routine care recommended
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <div class="ai-section-copy">
+
+        <span class="section-eyebrow lavender-text">
+          Responsible AI
+        </span>
+
+        <h2>
+          Intelligence that supports care,
+          <span>not replaces it.</span>
+        </h2>
+
+        <p>
+          TeleHealth Pulse uses AI to organize health information,
+          identify patterns and support clinical decision-making —
+          while keeping healthcare professionals at the center of care.
+        </p>
+
+
+        <div class="ai-benefits">
+
+          <div>
+
+            <span>
+              ✓
+            </span>
+
+            <p>
+              <strong>
+                Human-centered
+              </strong>
+
+              AI supports healthcare professionals instead of
+              replacing clinical judgment.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              ✓
+            </span>
+
+            <p>
+              <strong>
+                Privacy focused
+              </strong>
+
+              Designed around secure handling of sensitive
+              healthcare information.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              ✓
+            </span>
+
+            <p>
+              <strong>
+                Clear insights
+              </strong>
+
+              Complex health information presented in a simple,
+              understandable format.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CTA
+  ========================== -->
+
+  <section class="cta-section">
+
+    <div class="container">
+
+      <div class="cta-card">
+
+        <div class="cta-glow"></div>
+
+        <div class="cta-content">
+
+          <span class="cta-eyebrow">
+            Start your healthcare journey
+          </span>
+
+          <h2>
+            Your health.
+            <span>Smarter, safer, connected.</span>
+          </h2>
+
+          <p>
+            Experience a more intelligent way to understand
+            your health and connect with care.
+          </p>
+
+          <div class="cta-actions">
+
+            <button
+              class="btn cta-primary"
+              type="button"
+              (click)="goToRegister()">
+
+              Create Free Account →
+
+            </button>
+
+            <button
+              class="btn cta-secondary"
+              type="button"
+              (click)="goToLogin()">
+
+              Sign In
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

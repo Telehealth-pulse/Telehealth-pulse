@@ -1,0 +1,93 @@
+<section class="system-card">
+
+  <div class="header">
+
+    <div>
+
+      <p>
+        INFRASTRUCTURE
+      </p>
+
+      <h2>
+        System Health
+      </h2>
+
+    </div>
+
+    <div class="health-score">
+
+      <span class="pulse"></span>
+
+      {{ overallHealth }}%
+
+    </div>
+
+  </div>
+
+
+  <div class="overall-status">
+
+    <div>
+
+      <strong>
+        Platform Operational
+      </strong>
+
+      <span>
+        Core healthcare services are running
+      </span>
+
+    </div>
+
+    <span class="operational-badge">
+      Healthy
+    </span>
+
+  </div>
+
+
+  <div class="services">
+
+    <article
+      class="service"
+      *ngFor="let service of services">
+
+      <div class="icon">
+
+        {{ service.icon }}
+
+      </div>
+
+      <div class="service-info">
+
+        <h3>
+          {{ service.name }}
+        </h3>
+
+        <p>
+          {{ service.description }}
+        </p>
+
+      </div>
+
+      <div class="service-status">
+
+        <span
+          class="status"
+          [ngClass]="service.status.toLowerCase()">
+
+          {{ service.status }}
+
+        </span>
+
+        <small>
+          {{ service.uptime }} uptime
+        </small>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>

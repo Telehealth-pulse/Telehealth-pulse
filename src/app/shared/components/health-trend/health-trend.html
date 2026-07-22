@@ -1,0 +1,282 @@
+<section class="analytics-card" id="health-trends">
+
+  <!-- HEADER -->
+
+  <div class="analytics-header">
+
+    <div>
+
+      <div class="title-label">
+
+        <span class="analytics-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V9"></path>
+            <path d="M10 19V5"></path>
+            <path d="M16 19v-7"></path>
+            <path d="M22 19V3"></path>
+          </svg>
+        </span>
+
+        <span>HEALTH ANALYTICS</span>
+
+      </div>
+
+      <h2>Health Trend</h2>
+
+      <p>
+        Track how your overall health score changes over time.
+      </p>
+
+    </div>
+
+
+    <div class="time-filters">
+
+      <button type="button">
+        7D
+      </button>
+
+      <button type="button">
+        30D
+      </button>
+
+      <button
+        type="button"
+        class="active">
+        6M
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUMMARY -->
+
+  <div class="summary-row">
+
+    <div class="score-summary">
+
+      <span>
+        Current Health Score
+      </span>
+
+      <div>
+
+        <strong>
+          {{ currentScore }}
+        </strong>
+
+        <small>
+          /100
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <div class="improvement">
+
+      <div class="improvement-icon">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M5 15l5-5 4 4 5-6"></path>
+          <path d="M15 8h4v4"></path>
+        </svg>
+
+      </div>
+
+      <div>
+
+        <strong>
+          +{{ improvement }}%
+        </strong>
+
+        <span>
+          Overall improvement
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- CHART -->
+
+  <div class="chart-wrapper">
+
+    <div class="y-axis">
+
+      <span>100</span>
+      <span>75</span>
+      <span>50</span>
+      <span>25</span>
+      <span>0</span>
+
+    </div>
+
+
+    <div class="chart-content">
+
+      <svg
+        class="chart"
+        viewBox="0 0 600 220"
+        preserveAspectRatio="none">
+
+        <!-- GRID -->
+
+        <line
+          x1="0"
+          y1="25"
+          x2="600"
+          y2="25"
+          class="grid-line">
+        </line>
+
+        <line
+          x1="0"
+          y1="67.5"
+          x2="600"
+          y2="67.5"
+          class="grid-line">
+        </line>
+
+        <line
+          x1="0"
+          y1="110"
+          x2="600"
+          y2="110"
+          class="grid-line">
+        </line>
+
+        <line
+          x1="0"
+          y1="152.5"
+          x2="600"
+          y2="152.5"
+          class="grid-line">
+        </line>
+
+        <line
+          x1="0"
+          y1="195"
+          x2="600"
+          y2="195"
+          class="grid-line">
+        </line>
+
+
+        <!-- TREND LINE -->
+
+        <polyline
+          [attr.points]="getPoints()"
+          class="trend-line">
+        </polyline>
+
+
+        <!-- POINTS -->
+
+        @for (
+          item of healthData;
+          track item.month;
+          let i = $index
+        ) {
+
+          <circle
+            [attr.cx]="getX(i)"
+            [attr.cy]="getY(item.score)"
+            r="7"
+            class="point-ring">
+          </circle>
+
+          <circle
+            [attr.cx]="getX(i)"
+            [attr.cy]="getY(item.score)"
+            r="3.5"
+            class="point">
+          </circle>
+
+        }
+
+      </svg>
+
+
+      <div class="x-axis">
+
+        @for (
+          item of healthData;
+          track item.month
+        ) {
+
+          <span>
+            {{ item.month }}
+          </span>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- AI INSIGHT -->
+
+  <div class="ai-insight">
+
+    <div class="insight-icon">
+
+      <svg viewBox="0 0 24 24">
+
+        <path d="M12 3v3"></path>
+        <path d="M12 18v3"></path>
+        <path d="M3 12h3"></path>
+        <path d="M18 12h3"></path>
+
+        <circle
+          cx="12"
+          cy="12"
+          r="4">
+        </circle>
+
+      </svg>
+
+    </div>
+
+
+    <div class="insight-content">
+
+      <div class="insight-heading">
+
+        <span>
+          AI HEALTH INSIGHT
+        </span>
+
+        <small>
+          Based on your recent data
+        </small>
+
+      </div>
+
+      <p>
+        Your health score has improved consistently over the
+        last six months. Your latest indicators suggest stable
+        overall health with positive progress.
+      </p>
+
+    </div>
+
+
+    <span class="insight-badge">
+
+      Positive trend
+
+    </span>
+
+  </div>
+
+</section>

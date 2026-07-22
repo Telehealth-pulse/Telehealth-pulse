@@ -1,0 +1,76 @@
+<section class="triage-card">
+
+  <div class="section-header">
+
+    <div>
+      <p class="eyebrow">AI MONITORING</p>
+      <h2>AI Triage Alerts</h2>
+      <p class="subtitle">
+        Patients requiring clinical attention
+      </p>
+    </div>
+
+    <div class="ai-badge">
+      ✦ AI Active
+    </div>
+
+  </div>
+
+  <div class="alert-list">
+
+    <article
+      class="alert-item"
+      *ngFor="let alert of alerts"
+      [ngClass]="alert.priority.toLowerCase()">
+
+      <div class="risk-score">
+
+        <span>AI SCORE</span>
+
+        <strong>
+          {{ alert.score }}
+        </strong>
+
+      </div>
+
+      <div class="patient-details">
+
+        <div class="patient-heading">
+
+          <h3>
+            {{ alert.patient }}
+          </h3>
+
+          <span
+            class="priority"
+            [ngClass]="alert.priority.toLowerCase()">
+
+            {{ alert.priority }}
+
+          </span>
+
+        </div>
+
+        <p>
+          {{ alert.condition }}
+        </p>
+
+        <small>
+          {{ alert.time }}
+        </small>
+
+      </div>
+
+      <button
+        type="button"
+        (click)="reviewPatient(alert)">
+
+        Review
+
+      </button>
+
+    </article>
+
+  </div>
+
+</section>

@@ -1,0 +1,105 @@
+<section class="dashboard-card reports-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <span class="eyebrow-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2h9l5 5v15H6z"></path>
+            <path d="M14 2v6h6"></path>
+          </svg>
+        </span>
+
+        MEDICAL RECORDS
+
+      </div>
+
+      <h2>Recent Reports</h2>
+
+      <p>Your latest medical documents.</p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="text-button"
+      (click)="viewAll()">
+
+      View all
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <div class="reports-list">
+
+    @for (report of reports; track report.name) {
+
+      <article class="report-item">
+
+        <div class="report-icon">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2h9l5 5v15H6z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M9 13h6M9 17h6"></path>
+          </svg>
+
+        </div>
+
+
+        <div class="report-info">
+
+          <h3>{{ report.name }}</h3>
+
+          <p>
+            {{ report.category }} · {{ report.date }}
+          </p>
+
+          <span class="file-type">
+            {{ report.type }}
+          </span>
+
+        </div>
+
+
+        <div class="report-actions">
+
+          <span
+            class="status"
+            [class.pending]="report.status === 'Pending Review'">
+
+            {{ report.status }}
+
+          </span>
+
+          <button
+            type="button"
+            (click)="viewReport(report)"
+            aria-label="View medical report">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+
+          </button>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

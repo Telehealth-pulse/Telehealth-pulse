@@ -1,0 +1,759 @@
+<div class="history-page">
+
+  <!-- HEADER -->
+
+  <section class="page-header">
+
+    <div class="header-content">
+
+      <div class="eyebrow">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M12 6v6l4 2"></path>
+          <circle cx="12" cy="12" r="9"></circle>
+        </svg>
+
+        HEALTH RECORDS
+
+      </div>
+
+      <h1>
+        Medical History
+      </h1>
+
+      <p>
+        View your healthcare journey, AI assessments,
+        consultations, reports and prescriptions in one secure place.
+      </p>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <button
+        class="secondary-button"
+        routerLink="/patient-dashboard">
+
+        <svg viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+
+        Dashboard
+
+      </button>
+
+
+      <button
+        class="primary-button"
+        routerLink="/intake">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M12 5v14"></path>
+          <path d="M5 12h14"></path>
+        </svg>
+
+        New Assessment
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- SUMMARY CARDS -->
+
+  <section class="summary-grid">
+
+
+    <article class="summary-card">
+
+      <div class="summary-icon teal">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M6 3h12v18H6z"></path>
+
+          <path d="M9 7h6"></path>
+
+          <path d="M9 11h6"></path>
+
+          <path d="M9 15h4"></path>
+
+        </svg>
+
+      </div>
+
+
+      <div>
+
+        <p>
+          Total Records
+        </p>
+
+        <strong>
+          {{ totalRecords }}
+        </strong>
+
+        <span>
+          Complete history
+        </span>
+
+      </div>
+
+    </article>
+
+
+
+    <article class="summary-card">
+
+      <div class="summary-icon mint">
+
+        <svg viewBox="0 0 24 24">
+
+          <path
+            d="M4 12h4l2-5 4 10 2-5h4">
+          </path>
+
+        </svg>
+
+      </div>
+
+
+      <div>
+
+        <p>
+          Consultations
+        </p>
+
+        <strong>
+          {{ consultationCount }}
+        </strong>
+
+        <span>
+          Doctor visits
+        </span>
+
+      </div>
+
+    </article>
+
+
+
+    <article class="summary-card">
+
+      <div class="summary-icon lavender">
+
+        <svg viewBox="0 0 24 24">
+
+          <path
+            d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z">
+          </path>
+
+          <path d="M9 22h6"></path>
+
+        </svg>
+
+      </div>
+
+
+      <div>
+
+        <p>
+          AI Assessments
+        </p>
+
+        <strong>
+          {{ assessmentCount }}
+        </strong>
+
+        <span>
+          AI-powered reviews
+        </span>
+
+      </div>
+
+    </article>
+
+
+
+    <article class="summary-card">
+
+      <div class="summary-icon amber">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M6 2h9l4 4v16H6z"></path>
+
+          <path d="M14 2v5h5"></path>
+
+          <path d="M9 12h6"></path>
+
+          <path d="M9 16h6"></path>
+
+        </svg>
+
+      </div>
+
+
+      <div>
+
+        <p>
+          Medical Reports
+        </p>
+
+        <strong>
+          {{ reportCount }}
+        </strong>
+
+        <span>
+          Lab & diagnostic
+        </span>
+
+      </div>
+
+    </article>
+
+
+  </section>
+
+
+
+  <!-- FILTER PANEL -->
+
+  <section class="filter-card">
+
+
+    <div class="filter-heading">
+
+      <div>
+
+        <h2>
+          Health Records
+        </h2>
+
+        <p>
+          Search and filter your medical history.
+        </p>
+
+      </div>
+
+
+      <span class="record-count">
+
+        {{ filteredRecords.length }}
+
+        {{ filteredRecords.length === 1 ? 'record' : 'records' }}
+
+      </span>
+
+    </div>
+
+
+
+    <div class="filter-controls">
+
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+
+        <svg viewBox="0 0 24 24">
+
+          <circle
+            cx="11"
+            cy="11"
+            r="7">
+          </circle>
+
+          <path
+            d="m20 20-3.5-3.5">
+          </path>
+
+        </svg>
+
+
+        <input
+
+          type="text"
+
+          [(ngModel)]="searchTerm"
+
+          placeholder="Search records, doctors or departments..."
+
+        >
+
+      </div>
+
+
+
+      <!-- TYPE -->
+
+      <div class="select-wrapper">
+
+        <select
+          [(ngModel)]="selectedType">
+
+          <option value="all">
+            All Types
+          </option>
+
+          <option value="consultation">
+            Consultations
+          </option>
+
+          <option value="assessment">
+            AI Assessments
+          </option>
+
+          <option value="report">
+            Reports
+          </option>
+
+          <option value="prescription">
+            Prescriptions
+          </option>
+
+        </select>
+
+      </div>
+
+
+
+      <!-- SEVERITY -->
+
+      <div class="select-wrapper">
+
+        <select
+          [(ngModel)]="selectedSeverity">
+
+          <option value="all">
+            All Severity
+          </option>
+
+          <option value="low">
+            Low
+          </option>
+
+          <option value="medium">
+            Medium
+          </option>
+
+          <option value="high">
+            High
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="clear-button"
+        (click)="clearFilters()">
+
+        Clear
+
+      </button>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TIMELINE -->
+
+  <section class="records-card">
+
+
+    <div class="records-header">
+
+      <div>
+
+        <p class="section-eyebrow">
+          HEALTH JOURNEY
+        </p>
+
+        <h2>
+          Medical Timeline
+        </h2>
+
+      </div>
+
+    </div>
+
+
+
+    <div
+      class="timeline"
+      *ngIf="filteredRecords.length > 0">
+
+
+      <article
+        class="timeline-item"
+        *ngFor="let record of filteredRecords">
+
+
+        <!-- DATE -->
+
+        <div class="date-column">
+
+          <strong>
+            {{ record.date }}
+          </strong>
+
+          <span>
+            {{ record.reference }}
+          </span>
+
+        </div>
+
+
+
+        <!-- TIMELINE ICON -->
+
+        <div class="timeline-indicator">
+
+
+          <div
+            class="record-icon"
+            [ngClass]="record.type">
+
+
+            <!-- CONSULTATION -->
+
+            <svg
+              *ngIf="record.type === 'consultation'"
+              viewBox="0 0 24 24">
+
+              <circle
+                cx="12"
+                cy="8"
+                r="4">
+              </circle>
+
+              <path
+                d="M5 21a7 7 0 0 1 14 0">
+              </path>
+
+              <path
+                d="M19 8v4">
+              </path>
+
+              <path
+                d="M17 10h4">
+              </path>
+
+            </svg>
+
+
+
+            <!-- ASSESSMENT -->
+
+            <svg
+              *ngIf="record.type === 'assessment'"
+              viewBox="0 0 24 24">
+
+              <path
+                d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z">
+              </path>
+
+              <path
+                d="M9 22h6">
+              </path>
+
+            </svg>
+
+
+
+            <!-- REPORT -->
+
+            <svg
+              *ngIf="record.type === 'report'"
+              viewBox="0 0 24 24">
+
+              <path
+                d="M6 2h9l4 4v16H6z">
+              </path>
+
+              <path
+                d="M14 2v5h5">
+              </path>
+
+              <path
+                d="M9 12h6">
+              </path>
+
+              <path
+                d="M9 16h4">
+              </path>
+
+            </svg>
+
+
+
+            <!-- PRESCRIPTION -->
+
+            <svg
+              *ngIf="record.type === 'prescription'"
+              viewBox="0 0 24 24">
+
+              <path
+                d="M8 3h8v18H8z">
+              </path>
+
+              <path
+                d="M10 7h4">
+              </path>
+
+              <path
+                d="M12 12v5">
+              </path>
+
+              <path
+                d="M9.5 14.5h5">
+              </path>
+
+            </svg>
+
+
+          </div>
+
+
+          <div class="timeline-line">
+          </div>
+
+
+        </div>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="record-content">
+
+
+          <div class="record-top">
+
+
+            <div>
+
+              <span
+                class="record-type"
+                [ngClass]="record.type">
+
+                {{ record.type }}
+
+              </span>
+
+
+              <h3>
+                {{ record.title }}
+              </h3>
+
+            </div>
+
+
+
+            <div class="badges">
+
+
+              <span
+                class="severity-badge"
+                [class.low]="record.severity === 'Low'"
+                [class.medium]="record.severity === 'Medium'"
+                [class.high]="record.severity === 'High'">
+
+                {{ record.severity }}
+
+              </span>
+
+
+              <span
+                class="status-badge">
+
+                <span class="status-dot">
+                </span>
+
+                {{ record.status }}
+
+              </span>
+
+
+            </div>
+
+
+          </div>
+
+
+
+          <p class="record-description">
+
+            {{ record.description }}
+
+          </p>
+
+
+
+          <div class="record-footer">
+
+
+            <div class="doctor-info">
+
+
+              <div class="doctor-avatar">
+
+                {{ record.doctor.charAt(0) }}
+
+              </div>
+
+
+              <div>
+
+                <strong>
+                  {{ record.doctor }}
+                </strong>
+
+                <span>
+                  {{ record.department }}
+                </span>
+
+              </div>
+
+
+            </div>
+
+
+
+            <button
+              type="button"
+              class="details-button">
+
+              View Details
+
+              <svg viewBox="0 0 24 24">
+
+                <path
+                  d="m9 18 6-6-6-6">
+                </path>
+
+              </svg>
+
+            </button>
+
+
+          </div>
+
+
+        </div>
+
+
+      </article>
+
+
+    </div>
+
+
+
+    <!-- EMPTY STATE -->
+
+    <div
+      class="empty-state"
+      *ngIf="filteredRecords.length === 0">
+
+
+      <div class="empty-icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <circle
+            cx="11"
+            cy="11"
+            r="7">
+          </circle>
+
+          <path
+            d="m20 20-3.5-3.5">
+          </path>
+
+        </svg>
+
+      </div>
+
+
+      <h3>
+        No medical records found
+      </h3>
+
+
+      <p>
+        Try changing your search or filter options.
+      </p>
+
+
+      <button
+        type="button"
+        (click)="clearFilters()">
+
+        Clear Filters
+
+      </button>
+
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- PRIVACY -->
+
+  <section class="privacy-card">
+
+
+    <div class="privacy-icon">
+
+      <svg viewBox="0 0 24 24">
+
+        <rect
+          x="5"
+          y="10"
+          width="14"
+          height="10"
+          rx="2">
+        </rect>
+
+        <path
+          d="M8 10V7a4 4 0 0 1 8 0v3">
+        </path>
+
+      </svg>
+
+    </div>
+
+
+    <div>
+
+      <strong>
+        Your health records are private and secure
+      </strong>
+
+      <p>
+        TeleHealth Pulse protects your medical information
+        using secure access controls and privacy-focused
+        healthcare data practices.
+      </p>
+
+    </div>
+
+
+  </section>
+
+
+</div>

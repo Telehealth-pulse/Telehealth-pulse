@@ -1,0 +1,30 @@
+<section class="actions-card">
+
+  <div class="header">
+
+    <p>SHORTCUTS</p>
+
+    <h2>Quick Actions</h2>
+
+  </div>
+
+  <div class="actions-grid">
+
+    <button
+      type="button"
+      *ngFor="let action of actions"
+      (click)="performAction(action.title)">
+
+      <span>
+        {{ action.icon }}
+      </span>
+
+      <strong>
+        {{ action.title }}
+      </strong>
+
+    </button>
+
+  </div>
+
+</section>

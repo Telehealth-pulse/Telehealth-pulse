@@ -1,0 +1,197 @@
+<article class="health-score-card">
+
+  <!-- HEADER -->
+
+  <div class="card-header">
+
+    <div>
+
+      <div class="title-row">
+
+        <span class="ai-icon">
+
+          <svg viewBox="0 0 24 24">
+
+            <path d="M12 3v3"></path>
+            <path d="M12 18v3"></path>
+            <path d="M3 12h3"></path>
+            <path d="M18 12h3"></path>
+
+            <circle
+              cx="12"
+              cy="12"
+              r="4">
+            </circle>
+
+            <path d="m5.6 5.6 2.1 2.1"></path>
+            <path d="m16.3 16.3 2.1 2.1"></path>
+
+          </svg>
+
+        </span>
+
+        <span class="eyebrow">
+          AI HEALTH SCORE
+        </span>
+
+      </div>
+
+      <h2>
+        Your health at a glance
+      </h2>
+
+    </div>
+
+
+    <span class="risk-badge">
+
+      <span class="risk-dot"></span>
+
+      {{ risk }}
+
+    </span>
+
+  </div>
+
+
+  <!-- SCORE -->
+
+  <div class="score-section">
+
+    <div class="score-ring">
+
+      <svg viewBox="0 0 120 120">
+
+        <circle
+          class="ring-background"
+          cx="60"
+          cy="60"
+          r="51">
+        </circle>
+
+        <circle
+          class="ring-progress"
+          cx="60"
+          cy="60"
+          r="51"
+          pathLength="100"
+          [attr.stroke-dasharray]="score + ' ' + (100 - score)">
+        </circle>
+
+      </svg>
+
+
+      <div class="score-value">
+
+        <strong>
+          {{ score }}
+        </strong>
+
+        <span>
+          / 100
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="score-information">
+
+      <div class="status-row">
+
+        <span class="status-icon">
+
+          <svg viewBox="0 0 24 24">
+
+            <path
+              d="m5 12 4 4L19 6">
+            </path>
+
+          </svg>
+
+        </span>
+
+        <div>
+
+          <strong>
+            {{ status }}
+          </strong>
+
+          <span>
+            Overall health status
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <p>
+
+        Your key health indicators are
+        within a healthy range. Keep
+        maintaining your current routine.
+
+      </p>
+
+
+      <a
+        class="view-details"
+        href="#health-trends">
+
+        View health details
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M5 12h14"></path>
+
+          <path
+            d="m13 6 6 6-6 6">
+          </path>
+
+        </svg>
+
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <div class="score-footer">
+
+    <span class="updated">
+
+      <svg viewBox="0 0 24 24">
+
+        <circle
+          cx="12"
+          cy="12"
+          r="9">
+        </circle>
+
+        <path
+          d="M12 7v5l3 2">
+        </path>
+
+      </svg>
+
+      Updated {{ updated }}
+
+    </span>
+
+
+    <span class="ai-powered">
+
+      <span></span>
+
+      AI-powered analysis
+
+    </span>
+
+  </div>
+
+</article>

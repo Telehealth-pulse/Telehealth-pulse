@@ -1,0 +1,303 @@
+﻿<div class="dashboard-page">
+
+  <!-- =========================================
+       PREMIUM PATIENT HERO
+  ========================================== -->
+
+  <app-dashboard-header></app-dashboard-header>
+
+
+  <!-- =========================================
+       HEALTH OVERVIEW
+  ========================================== -->
+
+  <section class="health-overview-panel">
+
+    <!-- OVERVIEW HEADER -->
+
+    <div class="overview-header">
+
+      <div class="overview-title">
+
+        <div class="overview-icon">
+
+          <svg viewBox="0 0 24 24">
+
+            <path d="M3 12h4l2.5-6 4 12 2.5-6H21"></path>
+
+          </svg>
+
+        </div>
+
+
+        <div>
+
+          <h2>
+            Health Overview
+          </h2>
+
+          <p>
+            Your latest health insights and vital measurements.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="sync-badge">
+
+        <span class="sync-dot"></span>
+
+        Health data synced
+
+      </div>
+
+    </div>
+
+
+    <!-- MAIN HEALTH CARDS -->
+
+    <div class="overview-grid">
+
+      <app-health-score></app-health-score>
+
+      <app-stats-cards></app-stats-cards>
+
+    </div>
+
+
+    <!-- OVERVIEW FOOTER -->
+
+    <div class="overview-footer">
+
+      <div class="updated-time">
+
+        <svg viewBox="0 0 24 24">
+
+          <circle
+            cx="12"
+            cy="12"
+            r="9">
+          </circle>
+
+          <path d="M12 7v5l3 2"></path>
+
+        </svg>
+
+        <span>
+          Updated 1 min ago
+        </span>
+
+      </div>
+
+
+      <a
+        routerLink="/history"
+        class="view-records">
+
+        View all records
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M5 12h14"></path>
+
+          <path d="m13 6 6 6-6 6"></path>
+
+        </svg>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       QUICK ACTIONS
+  ========================================== -->
+
+  <section class="quick-actions">
+
+    <a
+      routerLink="/intake"
+      class="action-card">
+
+      <div class="action-icon teal">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M12 5v14"></path>
+
+          <path d="M5 12h14"></path>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        New Assessment
+      </h3>
+
+      <p>
+        Start an AI health assessment.
+      </p>
+
+    </a>
+
+
+    <a class="action-card">
+
+      <div class="action-icon blue">
+
+        <svg viewBox="0 0 24 24">
+
+          <rect
+            x="3"
+            y="5"
+            width="18"
+            height="16"
+            rx="2">
+          </rect>
+
+          <path d="M16 3v4"></path>
+
+          <path d="M8 3v4"></path>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        Book Appointment
+      </h3>
+
+      <p>
+        Schedule your next consultation.
+      </p>
+
+    </a>
+
+
+    <a
+      routerLink="/history"
+      class="action-card">
+
+      <div class="action-icon purple">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M8 3h8"></path>
+
+          <path d="M9 3v3"></path>
+
+          <path d="M15 3v3"></path>
+
+          <rect
+            x="5"
+            y="6"
+            width="14"
+            height="15"
+            rx="2">
+          </rect>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        Medical History
+      </h3>
+
+      <p>
+        Review previous reports.
+      </p>
+
+    </a>
+
+
+    <a
+      routerLink="/profile"
+      class="action-card">
+
+      <div class="action-icon amber">
+
+        <svg viewBox="0 0 24 24">
+
+          <circle
+            cx="12"
+            cy="8"
+            r="4">
+          </circle>
+
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        My Profile
+      </h3>
+
+      <p>
+        Update your account settings.
+      </p>
+
+    </a>
+
+  </section>
+
+
+  <!-- =========================================
+       HEALTH TREND
+  ========================================== -->
+
+  <section class="health-trend-section">
+
+    <app-health-trend></app-health-trend>
+
+  </section>
+
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================== -->
+
+  <section class="content-grid">
+
+    <app-appointments></app-appointments>
+
+    <app-alerts></app-alerts>
+
+    <app-reports></app-reports>
+
+    <app-health-tips></app-health-tips>
+
+  </section>
+
+
+  <!-- =========================================
+       ACTIVITY + CALENDAR
+  ========================================== -->
+
+  <section class="bottom-grid">
+
+    <app-activity></app-activity>
+
+    <app-calendar></app-calendar>
+
+  </section>
+
+
+  <!-- =========================================
+       MEDICAL TIMELINE
+  ========================================== -->
+
+  <section class="medical-timeline-section">
+
+    <app-timeline></app-timeline>
+
+  </section>
+
+</div>

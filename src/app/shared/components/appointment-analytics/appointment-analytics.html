@@ -1,0 +1,100 @@
+<section class="analytics-card">
+
+  <div class="header">
+
+    <div>
+      <p class="eyebrow">
+        PLATFORM ANALYTICS
+      </p>
+
+      <h2>
+        Appointment Analytics
+      </h2>
+
+      <span>
+        Weekly appointment performance
+      </span>
+    </div>
+
+    <select aria-label="Analytics period">
+      <option>This Week</option>
+      <option>This Month</option>
+      <option>This Year</option>
+    </select>
+
+  </div>
+
+
+  <div class="summary-grid">
+
+    <div class="summary">
+
+      <span>Total</span>
+
+      <strong>
+        {{ totalAppointments }}
+      </strong>
+
+    </div>
+
+    <div class="summary completed">
+
+      <span>Completed</span>
+
+      <strong>
+        {{ completed }}
+      </strong>
+
+    </div>
+
+    <div class="summary upcoming">
+
+      <span>Upcoming</span>
+
+      <strong>
+        {{ upcoming }}
+      </strong>
+
+    </div>
+
+    <div class="summary cancelled">
+
+      <span>Cancelled</span>
+
+      <strong>
+        {{ cancelled }}
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div class="chart">
+
+    <div
+      class="chart-column"
+      *ngFor="let metric of metrics">
+
+      <div class="bar-area">
+
+        <span class="value">
+          {{ metric.value }}
+        </span>
+
+        <div
+          class="bar"
+          [style.height.%]="metric.percentage">
+        </div>
+
+      </div>
+
+      <span class="day">
+        {{ metric.label }}
+      </span>
+
+    </div>
+
+  </div>
+
+</section>

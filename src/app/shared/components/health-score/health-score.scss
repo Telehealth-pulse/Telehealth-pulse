@@ -1,0 +1,605 @@
+﻿:host {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEALTH SCORE CARD
+========================================= */
+
+.health-score-card {
+  position: relative;
+
+  height: 100%;
+  min-height: 315px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 5% 5%,
+      rgba(139, 92, 246, 0.035),
+      transparent 30%
+    ),
+    #ffffff;
+
+  box-shadow:
+    0 4px 18px rgba(15, 23, 42, 0.035);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.health-score-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 170px;
+  height: 170px;
+
+  top: -100px;
+  right: -90px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(139, 92, 246, 0.06),
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+.health-score-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #d8e5e3;
+
+  box-shadow:
+    0 14px 35px rgba(15, 23, 42, 0.065);
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.card-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.ai-icon {
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid #ede9fe;
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #faf5ff,
+      #f5f3ff
+    );
+
+  color: #7c3aed;
+}
+
+.ai-icon svg {
+  width: 13px;
+  height: 13px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.9;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyebrow {
+  color: #7c3aed;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.11em;
+}
+
+.card-header h2 {
+  margin: 9px 0 0;
+
+  color: #0f172a;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+}
+
+
+/* =========================================
+   RISK BADGE
+========================================= */
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 9px;
+
+  border: 1px solid #dcfce7;
+  border-radius: 999px;
+
+  background: #f0fdf4;
+
+  color: #15803d;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.risk-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(34, 197, 94, 0.10);
+}
+
+
+/* =========================================
+   SCORE CONTENT
+========================================= */
+
+.score-section {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+
+  display: grid;
+
+  grid-template-columns:
+    145px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 26px 4px 22px;
+}
+
+
+/* =========================================
+   SCORE RING
+========================================= */
+
+.score-ring {
+  position: relative;
+
+  width: 138px;
+  height: 138px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto;
+}
+
+.score-ring::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 16px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(20, 184, 166, 0.035),
+      transparent 72%
+    );
+
+  pointer-events: none;
+}
+
+.score-ring svg {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform: rotate(-90deg);
+
+  filter:
+    drop-shadow(
+      0 4px 7px
+      rgba(20, 184, 166, 0.08)
+    );
+}
+
+.ring-background {
+  fill: none;
+
+  stroke: #e8f8f5;
+
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+
+  stroke: #14b8a6;
+
+  stroke-width: 8;
+
+  stroke-linecap: round;
+
+  animation:
+    scoreReveal
+    1s
+    cubic-bezier(.22, .61, .36, 1)
+    both;
+}
+
+@keyframes scoreReveal {
+
+  from {
+    stroke-dasharray: 0 100;
+  }
+
+}
+
+
+/* =========================================
+   SCORE NUMBER
+========================================= */
+
+.score-value {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 3px;
+}
+
+.score-value strong {
+  color: #0f172a;
+
+  font-size: 36px;
+  font-weight: 780;
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+}
+
+.score-value span {
+  color: #94a3b8;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   SCORE INFORMATION
+========================================= */
+
+.score-information {
+  min-width: 0;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.status-icon {
+  flex: 0 0 auto;
+
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dcfce7,
+      #f0fdf4
+    );
+
+  color: #16a34a;
+
+  box-shadow:
+    0 5px 14px
+    rgba(34, 197, 94, 0.08);
+}
+
+.status-icon svg {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2.3;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-row div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.status-row strong {
+  color: #0f172a;
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.status-row span {
+  margin-top: 3px;
+
+  color: #94a3b8;
+
+  font-size: 8px;
+}
+
+.score-information p {
+  max-width: 285px;
+
+  margin: 15px 0 14px;
+
+  color: #64748b;
+
+  font-size: 9px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   VIEW DETAILS
+========================================= */
+
+.view-details {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 5px 0;
+
+  color: #0f766e;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  transition:
+    color 160ms ease;
+}
+
+.view-details:hover {
+  color: #115e59;
+}
+
+.view-details svg {
+  width: 12px;
+  height: 12px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition:
+    transform 160ms ease;
+}
+
+.view-details:hover svg {
+  transform: translateX(3px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.score-footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid #f1f5f9;
+}
+
+.updated,
+.ai-powered {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #94a3b8;
+
+  font-size: 8px;
+}
+
+.updated svg {
+  width: 12px;
+  height: 12px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ai-powered > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #8b5cf6;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(139, 92, 246, 0.08);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1150px) {
+
+  .score-section {
+    grid-template-columns:
+      130px
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .score-ring {
+    width: 125px;
+    height: 125px;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .health-score-card {
+    min-height: auto;
+
+    padding: 20px;
+  }
+
+  .score-section {
+    grid-template-columns: 1fr;
+
+    justify-items: center;
+
+    padding-top: 25px;
+
+    text-align: center;
+  }
+
+  .status-row {
+    justify-content: center;
+  }
+
+  .score-information p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
+
+
+@media (max-width: 450px) {
+
+  .card-header {
+    flex-direction: column;
+  }
+
+  .score-footer {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+}

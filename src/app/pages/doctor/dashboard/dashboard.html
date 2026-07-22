@@ -1,0 +1,124 @@
+<div class="doctor-dashboard">
+
+  <!-- =========================================
+       DOCTOR HEADER
+       ========================================= -->
+
+  <section class="dashboard-header-section">
+
+    <app-doctor-header></app-doctor-header>
+
+  </section>
+
+
+  <!-- =========================================
+       DOCTOR STATISTICS
+       ========================================= -->
+
+  <section class="stats-section">
+
+    <app-doctor-stats></app-doctor-stats>
+
+  </section>
+
+
+  <!-- =========================================
+       TODAY APPOINTMENTS + LIVE PATIENT QUEUE
+       ========================================= -->
+
+  <section class="clinical-grid">
+
+    <app-doctor-appointments>
+    </app-doctor-appointments>
+
+    <app-patient-queue>
+    </app-patient-queue>
+
+  </section>
+
+
+  <!-- =========================================
+       AI TRIAGE + CRITICAL PATIENT MONITORING
+       ========================================= -->
+
+  <section class="monitoring-grid">
+
+    <app-triage-alerts>
+    </app-triage-alerts>
+
+    <app-critical-patients>
+    </app-critical-patients>
+
+  </section>
+
+
+  <!-- =========================================
+       PATIENT OVERVIEW + RECENT CONSULTATIONS
+       ========================================= -->
+
+  <section class="patient-overview-grid">
+
+    <app-doctor-patients>
+    </app-doctor-patients>
+
+    <app-recent-consultations>
+    </app-recent-consultations>
+
+  </section>
+
+
+  <!-- =========================================
+       DOCTOR SCHEDULE + QUICK ACTIONS
+       ========================================= -->
+
+  <section class="doctor-bottom-grid">
+
+    <app-doctor-schedule>
+    </app-doctor-schedule>
+
+    <app-doctor-quick-actions>
+    </app-doctor-quick-actions>
+
+  </section>
+
+
+  <!-- =========================================
+       DASHBOARD FOOTER STATUS
+       ========================================= -->
+
+  <section class="dashboard-status">
+
+    <div class="status-left">
+
+      <span class="status-dot"></span>
+
+      <div>
+
+        <strong>
+          TeleHealth Clinical System
+        </strong>
+
+        <p>
+          All healthcare services are operational
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="status-right">
+
+      <span>
+        AI Monitoring Active
+      </span>
+
+      <span>
+        Secure Connection
+      </span>
+
+    </div>
+
+  </section>
+
+</div>

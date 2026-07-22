@@ -1,0 +1,137 @@
+<section class="dashboard-card calendar-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <span class="eyebrow-icon">
+
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M8 3v4M16 3v4M3 10h18"></path>
+          </svg>
+
+        </span>
+
+        HEALTH SCHEDULE
+
+      </div>
+
+      <h2>Health Calendar</h2>
+
+      <p>Appointments and upcoming healthcare events.</p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="today-button"
+      (click)="goToToday()">
+
+      Today
+
+    </button>
+
+  </div>
+
+
+  <div class="month-navigation">
+
+    <button
+      type="button"
+      aria-label="Previous month"
+      (click)="previousMonth()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+
+    </button>
+
+
+    <h3>
+      {{ currentMonth }} {{ currentYear }}
+    </h3>
+
+
+    <button
+      type="button"
+      aria-label="Next month"
+      (click)="nextMonth()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <div class="week-header">
+
+    @for (weekDay of weekDays; track weekDay) {
+
+      <div>
+        {{ weekDay }}
+      </div>
+
+    }
+
+  </div>
+
+
+  <div class="calendar-grid">
+
+    @for (
+      date of calendarDays;
+      track $index
+    ) {
+
+      <div
+        class="calendar-day"
+        [class.empty]="date.day === null"
+        [class.today]="date.isToday"
+        [class.appointment-day]="date.hasAppointment">
+
+        @if (date.day !== null) {
+
+          <span>
+            {{ date.day }}
+          </span>
+
+          @if (date.hasAppointment) {
+
+            <div class="appointment-dot"></div>
+
+          }
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <div class="calendar-footer">
+
+    <div class="legend">
+
+      <span class="appointment-legend"></span>
+
+      Appointment
+
+    </div>
+
+    <p>
+      Highlighted dates contain scheduled consultations.
+    </p>
+
+  </div>
+
+</section>

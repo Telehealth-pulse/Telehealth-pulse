@@ -1,0 +1,133 @@
+.critical-card {
+  height: 100%;
+  padding: 24px;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 20px;
+}
+
+.header p {
+  margin: 0 0 5px;
+
+  color: #dc2626;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.monitoring {
+  color: #16a34a;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.patient:last-child {
+  border-bottom: none;
+}
+
+.avatar {
+  min-width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #fee2e2;
+  color: #b91c1c;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.details {
+  width: 100%;
+}
+
+.name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.name-row h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 12px;
+}
+
+.details p {
+  margin: 5px 0 8px;
+
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.status {
+  padding: 4px 7px;
+  border-radius: 20px;
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.status.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status.watch {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vitals {
+  display: flex;
+  gap: 14px;
+}
+
+.vitals span {
+  padding: 5px 8px;
+
+  border-radius: 7px;
+
+  background: #f8fafc;
+  color: #475569;
+
+  font-size: 9px;
+  font-weight: 700;
+}

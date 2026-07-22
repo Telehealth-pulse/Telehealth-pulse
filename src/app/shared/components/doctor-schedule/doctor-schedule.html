@@ -1,0 +1,33 @@
+<section class="schedule-card">
+
+  <div class="header">
+
+    <p>TODAY</p>
+
+    <h2>My Schedule</h2>
+
+  </div>
+
+  <div
+    class="schedule-item"
+    *ngFor="let item of schedule">
+
+    <div class="time">
+      {{ item.time }}
+    </div>
+
+    <div class="line">
+      <span></span>
+    </div>
+
+    <div>
+
+      <h3>{{ item.title }}</h3>
+
+      <p>{{ item.location }}</p>
+
+    </div>
+
+  </div>
+
+</section>

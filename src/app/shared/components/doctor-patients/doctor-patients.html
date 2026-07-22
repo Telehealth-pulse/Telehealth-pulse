@@ -1,0 +1,78 @@
+<section class="patients-card">
+
+  <div class="header">
+
+    <div>
+      <p class="eyebrow">PATIENT MANAGEMENT</p>
+      <h2>Patient Overview</h2>
+      <span>Recently active patients</span>
+    </div>
+
+    <button type="button">
+      View All Patients
+    </button>
+
+  </div>
+
+  <div class="patient-list">
+
+    <article
+      class="patient"
+      *ngFor="let patient of patients">
+
+      <div class="avatar">
+        {{ patient.initials }}
+      </div>
+
+      <div class="info">
+
+        <div class="name-row">
+
+          <h3>{{ patient.name }}</h3>
+
+          <span
+            class="risk"
+            [ngClass]="patient.risk.toLowerCase()">
+
+            {{ patient.risk }} Risk
+
+          </span>
+
+        </div>
+
+        <p>
+          {{ patient.id }} •
+          {{ patient.age }} yrs •
+          {{ patient.gender }}
+        </p>
+
+        <strong>
+          {{ patient.condition }}
+        </strong>
+
+      </div>
+
+      <div class="visit">
+
+        <span>Last Visit</span>
+
+        <strong>
+          {{ patient.lastVisit }}
+        </strong>
+
+      </div>
+
+      <button
+        type="button"
+        class="view-button"
+        (click)="viewPatient(patient)">
+
+        View
+
+      </button>
+
+    </article>
+
+  </div>
+
+</section>

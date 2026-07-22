@@ -1,0 +1,100 @@
+<section class="triage-card">
+
+  <div class="header">
+
+    <div>
+
+      <p class="eyebrow">
+        AI MONITORING
+      </p>
+
+      <h2>
+        AI Triage Analytics
+      </h2>
+
+      <span>
+        Risk classification across patient assessments
+      </span>
+
+    </div>
+
+    <div class="accuracy">
+
+      <small>
+        AI Accuracy
+      </small>
+
+      <strong>
+        {{ accuracy }}%
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div class="assessment-summary">
+
+    <div class="summary-icon">
+      🤖
+    </div>
+
+    <div>
+
+      <span>
+        Total AI Assessments
+      </span>
+
+      <strong>
+        {{ totalAssessments }}
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div class="triage-list">
+
+    <article
+      class="triage-item"
+      *ngFor="let level of triageLevels">
+
+      <div
+        class="risk-icon"
+        [ngClass]="level.type">
+
+        {{ level.icon }}
+
+      </div>
+
+      <div class="risk-content">
+
+        <div class="risk-header">
+
+          <span>
+            {{ level.name }}
+          </span>
+
+          <strong>
+            {{ level.cases }}
+          </strong>
+
+        </div>
+
+        <div class="progress">
+
+          <span
+            [ngClass]="level.type"
+            [style.width.%]="level.percentage">
+          </span>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>

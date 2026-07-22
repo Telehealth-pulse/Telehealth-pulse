@@ -1,0 +1,62 @@
+<section class="critical-card">
+
+  <div class="header">
+
+    <div>
+      <p>REAL-TIME MONITORING</p>
+      <h2>Critical Patients</h2>
+    </div>
+
+    <span class="monitoring">
+      ● Monitoring
+    </span>
+
+  </div>
+
+  <div
+    class="patient"
+    *ngFor="let patient of patients">
+
+    <div class="avatar">
+      {{ patient.initials }}
+    </div>
+
+    <div class="details">
+
+      <div class="name-row">
+
+        <h3>
+          {{ patient.name }}
+        </h3>
+
+        <span
+          class="status"
+          [ngClass]="patient.status.toLowerCase()">
+
+          {{ patient.status }}
+
+        </span>
+
+      </div>
+
+      <p>
+        {{ patient.room }} • {{ patient.condition }}
+      </p>
+
+      <div class="vitals">
+
+        <span>
+          ❤️ {{ patient.heartRate }} bpm
+        </span>
+
+        <span>
+          O₂ {{ patient.oxygen }}%
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

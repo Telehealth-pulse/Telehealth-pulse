@@ -1,0 +1,174 @@
+.queue-card {
+  height: 100%;
+
+  padding: 24px;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(15, 23, 42, 0.05);
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+
+  color: #0d9488;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.queue-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 20px;
+}
+
+.live {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #16a34a;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.live span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+
+.queue-item {
+  display: grid;
+
+  grid-template-columns:
+    45px
+    minmax(0, 1fr)
+    auto;
+
+  gap: 12px;
+
+  align-items: center;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.queue-item:last-child {
+  border-bottom: none;
+}
+
+.token {
+  color: #0f766e;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.patient-info h3 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 12px;
+}
+
+.patient-info p {
+  margin: 4px 0;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.patient-info small {
+  color: #94a3b8;
+
+  font-size: 9px;
+}
+
+.queue-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 7px;
+}
+
+.priority {
+  padding: 4px 7px;
+
+  border-radius: 20px;
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.priority.normal {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.priority.priority {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.priority.emergency {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.queue-actions button {
+  padding: 6px 11px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #0f172a;
+  color: white;
+
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+@media (max-width: 500px) {
+
+  .queue-item {
+    grid-template-columns:
+      40px
+      1fr;
+  }
+
+  .queue-actions {
+    grid-column: 2;
+
+    flex-direction: row;
+    align-items: center;
+  }
+}

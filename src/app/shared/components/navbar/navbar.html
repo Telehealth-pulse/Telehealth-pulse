@@ -1,0 +1,272 @@
+<header class="site-header">
+
+  <div class="navbar-container">
+
+    <!-- BRAND -->
+
+    <a
+      routerLink="/"
+      class="brand"
+      (click)="closeMobileMenu()"
+      aria-label="TeleHealth Pulse home">
+
+      <div class="brand-mark">
+
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true">
+
+          <path
+            d="M3 12h4l2-5 4 10 2-5h6">
+          </path>
+
+        </svg>
+
+      </div>
+
+      <div class="brand-name">
+
+        TeleHealth
+
+        <span>
+          Pulse
+        </span>
+
+      </div>
+
+    </a>
+
+
+    <!-- DESKTOP NAVIGATION -->
+
+    <nav
+      class="desktop-nav"
+      aria-label="Main navigation">
+
+      <a
+        routerLink="/"
+        class="nav-link">
+
+        Home
+
+      </a>
+
+      <button
+        type="button"
+        class="nav-link"
+        (click)="scrollTo('features')">
+
+        Features
+
+      </button>
+
+      <button
+        type="button"
+        class="nav-link"
+        (click)="scrollTo('how-it-works')">
+
+        How It Works
+
+      </button>
+
+      <button
+        type="button"
+        class="nav-link"
+        (click)="scrollTo('ai-healthcare')">
+
+        AI Healthcare
+
+      </button>
+
+    </nav>
+
+
+    <!-- DESKTOP ACTIONS -->
+
+    <div class="desktop-actions">
+
+      @if (authService.currentUser()) {
+
+        <a
+          [routerLink]="getDashboardRoute()"
+          class="sign-in-link">
+
+          Dashboard
+
+        </a>
+
+        <button
+          type="button"
+          class="nav-primary-button"
+          (click)="logout()">
+
+          Sign Out
+
+        </button>
+
+      } @else {
+
+        <a
+          routerLink="/login"
+          class="sign-in-link">
+
+          Sign In
+
+        </a>
+
+        <a
+          routerLink="/register"
+          class="nav-primary-button">
+
+          Get Started
+
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true">
+
+            <path d="M5 12h14"></path>
+
+            <path d="m13 6 6 6-6 6"></path>
+
+          </svg>
+
+        </a>
+
+      }
+
+    </div>
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+      type="button"
+      class="mobile-menu-button"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-label="Toggle navigation menu">
+
+      @if (!mobileMenuOpen()) {
+
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true">
+
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+
+        </svg>
+
+      } @else {
+
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true">
+
+          <path d="M6 6l12 12"></path>
+          <path d="M18 6L6 18"></path>
+
+        </svg>
+
+      }
+
+    </button>
+
+  </div>
+
+
+  <!-- MOBILE NAVIGATION -->
+
+  @if (mobileMenuOpen()) {
+
+    <div class="mobile-menu">
+
+      <nav aria-label="Mobile navigation">
+
+        <a
+          routerLink="/"
+          (click)="closeMobileMenu()">
+
+          Home
+
+        </a>
+
+        <button
+          type="button"
+          (click)="scrollTo('features')">
+
+          Features
+
+        </button>
+
+        <button
+          type="button"
+          (click)="scrollTo('how-it-works')">
+
+          How It Works
+
+        </button>
+
+        <button
+          type="button"
+          (click)="scrollTo('ai-healthcare')">
+
+          AI Healthcare
+
+        </button>
+
+      </nav>
+
+
+      <div class="mobile-actions">
+
+        @if (authService.currentUser()) {
+
+          <a
+            [routerLink]="getDashboardRoute()"
+            (click)="closeMobileMenu()"
+            class="mobile-secondary">
+
+            Dashboard
+
+          </a>
+
+          <button
+            type="button"
+            class="mobile-primary"
+            (click)="logout()">
+
+            Sign Out
+
+          </button>
+
+        } @else {
+
+          <a
+            routerLink="/login"
+            (click)="closeMobileMenu()"
+            class="mobile-secondary">
+
+            Sign In
+
+          </a>
+
+          <a
+            routerLink="/register"
+            (click)="closeMobileMenu()"
+            class="mobile-primary">
+
+            Get Started
+
+          </a>
+
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+</header>

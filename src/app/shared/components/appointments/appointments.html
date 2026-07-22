@@ -1,0 +1,107 @@
+<section class="dashboard-card appointments-card">
+
+  <div class="card-header">
+
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M8 3v4M16 3v4M3 10h18"></path>
+          </svg>
+        </span>
+
+        SCHEDULE
+      </div>
+
+      <h2>Upcoming Appointments</h2>
+
+      <p>Manage your upcoming consultations.</p>
+    </div>
+
+    <button
+      class="text-button"
+      type="button"
+      (click)="viewAll()">
+
+      View all
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <div class="appointments-list">
+
+    @for (appointment of appointments; track appointment.doctor) {
+
+      <article class="appointment-item">
+
+        <div class="doctor-avatar">
+
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+
+        </div>
+
+
+        <div class="appointment-info">
+
+          <div class="doctor-line">
+
+            <h3>{{ appointment.doctor }}</h3>
+
+            <span
+              class="status"
+              [class.confirmed]="appointment.status === 'Confirmed'">
+
+              {{ appointment.status }}
+
+            </span>
+
+          </div>
+
+          <p>{{ appointment.department }}</p>
+
+        </div>
+
+
+        <div class="appointment-time">
+
+          <strong>
+            {{ appointment.date }}
+          </strong>
+
+          <span>
+            {{ appointment.time }}
+          </span>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+
+  <button
+    class="book-button"
+    type="button"
+    (click)="bookAppointment()">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+
+    Book New Appointment
+
+  </button>
+
+</section>

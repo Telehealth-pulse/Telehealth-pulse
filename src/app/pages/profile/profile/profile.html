@@ -1,0 +1,982 @@
+<div class="page">
+
+    <div class="profile-card">
+
+        <div class="header">
+
+            <div class="avatar">
+
+                👤
+
+            </div>
+
+            <div>
+
+                <h1>{{patient.name}}</h1>
+
+                <p>{{patient.email}}</p>
+<div class="profile-page">
+
+  <!-- PAGE HEADER -->
+
+  <section class="page-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 21a7 7 0 0 1 14 0"></path>
+        </svg>
+
+        PATIENT PROFILE
+
+      </div>
+
+      <h1>My Profile</h1>
+
+      <p>
+        Manage your personal information, health details
+        and emergency contact information.
+      </p>
+
+    </div>
+
+
+    <button
+      class="dashboard-button"
+      routerLink="/patient-dashboard">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+
+      Dashboard
+
+    </button>
+
+  </section>
+
+
+  <!-- SUCCESS MESSAGE -->
+
+  <div
+    class="success-message"
+    *ngIf="savedMessage">
+
+    <div class="success-icon">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"></path>
+      </svg>
+
+    </div>
+
+    <div>
+
+      <strong>Profile updated</strong>
+
+      <p>
+        Your profile changes have been saved successfully.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROFILE HERO -->
+
+  <section class="profile-hero">
+
+    <div class="profile-identity">
+
+      <div class="avatar-wrapper">
+
+        <div class="avatar">
+          {{ initials }}
+        </div>
+
+        <span class="online-indicator"></span>
+
+      </div>
+
+
+      <div class="identity-content">
+
+        <div class="identity-title">
+
+          <h2>{{ patient.name }}</h2>
+
+          <span class="verified-badge">
+
+            <svg viewBox="0 0 24 24">
+              <path d="m7 12 3 3 7-7"></path>
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+
+            Verified Patient
+
+          </span>
+
+        </div>
+
+        <p>{{ patient.email }}</p>
+
+        <div class="profile-meta">
+
+          <span>
+
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16v16H4z"></path>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+
+            {{ patient.email }}
+
+          </span>
+
+          <span>
+
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.6 3h3l1.5 4-2 1.5
+                   a15 15 0 0 0 6.4 6.4
+                   l1.5-2 4 1.5v3
+                   c0 1.1-.9 2-2 2
+                   C10.2 19.4 4.6 13.8 4.6 5
+                   c0-1.1.9-2 2-2Z">
+              </path>
+            </svg>
+
+            {{ patient.phone }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="profile-actions">
+
+      @if (!isEditing) {
+
+        <button
+          type="button"
+          class="edit-button"
+          (click)="editProfile()">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M4 20h4L19 9l-4-4L4 16v4Z"></path>
+            <path d="m13.5 6.5 4 4"></path>
+          </svg>
+
+          Edit Profile
+
+        </button>
+
+      } @else {
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelEdit()">
+
+          Cancel
+
+        </button>
+
+        <button
+          type="button"
+          class="save-button"
+          (click)="saveProfile()">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M5 4h12l2 2v14H5z"></path>
+            <path d="M8 4v6h8V4"></path>
+            <path d="M8 20v-6h8v6"></path>
+          </svg>
+
+          Save Changes
+
+        </button>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- QUICK HEALTH INFO -->
+
+  <section class="health-summary">
+
+    <article>
+
+      <div class="summary-icon blood">
+
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 3s6 6.2 6 11
+               a6 6 0 1 1-12 0
+               c0-4.8 6-11 6-11Z">
+          </path>
+        </svg>
+
+      </div>
+
+      <div>
+        <span>Blood Group</span>
+        <strong>{{ patient.bloodGroup }}</strong>
+      </div>
+
+    </article>
+
+
+    <article>
+
+      <div class="summary-icon height">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v18"></path>
+          <path d="m8 7 4-4 4 4"></path>
+          <path d="m8 17 4 4 4-4"></path>
+        </svg>
+
+      </div>
+
+      <div>
+        <span>Height</span>
+        <strong>{{ patient.height }}</strong>
+      </div>
+
+    </article>
+
+
+    <article>
+
+      <div class="summary-icon weight">
+
+        <svg viewBox="0 0 24 24">
+          <rect
+            x="4"
+            y="5"
+            width="16"
+            height="15"
+            rx="3">
+          </rect>
+
+          <path d="M9 10a3 3 0 0 1 6 0"></path>
+        </svg>
+
+      </div>
+
+      <div>
+        <span>Weight</span>
+        <strong>{{ patient.weight }}</strong>
+      </div>
+
+    </article>
+
+
+    <article>
+
+      <div class="summary-icon age">
+
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 21a7 7 0 0 1 14 0"></path>
+        </svg>
+
+      </div>
+
+      <div>
+        <span>Age</span>
+        <strong>{{ patient.age }} years</strong>
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- MAIN GRID -->
+
+  <section class="profile-grid">
+
+
+    <!-- LEFT COLUMN -->
+
+    <div class="main-column">
+
+
+      <!-- PERSONAL INFORMATION -->
+
+      <article class="profile-card">
+
+        <div class="card-header">
+
+          <div class="header-icon teal">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+
+          </div>
+
+          <div>
+
+            <p class="section-label">
+              PERSONAL DETAILS
+            </p>
+
+            <h2>
+              Personal Information
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.name"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              [(ngModel)]="patient.email"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.phone"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Date of Birth</label>
+
+            <input
+              type="date"
+              [(ngModel)]="patient.dateOfBirth"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Age</label>
+
+            <input
+              type="number"
+              [(ngModel)]="patient.age"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Gender</label>
+
+            <select
+              [(ngModel)]="patient.gender"
+              [disabled]="!isEditing">
+
+              <option>Male</option>
+
+              <option>Female</option>
+
+              <option>Other</option>
+
+              <option>Prefer not to say</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- HEALTH INFORMATION -->
+
+      <article class="profile-card">
+
+        <div class="card-header">
+
+          <div class="header-icon mint">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M4 12h4l2-5 4 10 2-5h4"></path>
+            </svg>
+
+          </div>
+
+          <div>
+
+            <p class="section-label">
+              MEDICAL PROFILE
+            </p>
+
+            <h2>
+              Health Information
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>Blood Group</label>
+
+            <select
+              [(ngModel)]="patient.bloodGroup"
+              [disabled]="!isEditing">
+
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Height</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.height"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Weight</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.weight"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label>Known Allergies</label>
+
+            <textarea
+              rows="3"
+              [(ngModel)]="patient.allergies"
+              [disabled]="!isEditing">
+            </textarea>
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label>Medical History</label>
+
+            <textarea
+              rows="4"
+              [(ngModel)]="patient.medicalHistory"
+              [disabled]="!isEditing">
+            </textarea>
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label>Current Medications</label>
+
+            <textarea
+              rows="3"
+              [(ngModel)]="patient.medications"
+              [disabled]="!isEditing">
+            </textarea>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- EMERGENCY CONTACT -->
+
+      <article class="profile-card">
+
+        <div class="card-header">
+
+          <div class="header-icon amber">
+
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.6 3h3l1.5 4-2 1.5
+                   a15 15 0 0 0 6.4 6.4
+                   l1.5-2 4 1.5v3
+                   c0 1.1-.9 2-2 2
+                   C10.2 19.4 4.6 13.8 4.6 5
+                   c0-1.1.9-2 2-2Z">
+              </path>
+            </svg>
+
+          </div>
+
+          <div>
+
+            <p class="section-label">
+              EMERGENCY
+            </p>
+
+            <h2>
+              Emergency Contact
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>Contact Name</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.emergencyContact"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Relationship</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.emergencyRelation"
+              [disabled]="!isEditing">
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label>Emergency Phone</label>
+
+            <input
+              type="text"
+              [(ngModel)]="patient.emergencyPhone"
+              [disabled]="!isEditing">
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+
+    <aside class="side-column">
+
+
+      <!-- PROFILE COMPLETION -->
+
+      <article class="side-card">
+
+        <div class="side-card-header">
+
+          <div>
+
+            <p class="section-label">
+              PROFILE STATUS
+            </p>
+
+            <h3>
+              Profile Completion
+            </h3>
+
+          </div>
+
+          <strong class="completion-score">
+            92%
+          </strong>
+
+        </div>
+
+
+        <div class="progress-track">
+
+          <div class="progress-fill">
+          </div>
+
+        </div>
+
+
+        <p class="completion-text">
+
+          Your health profile is almost complete.
+          Keeping your information updated helps improve
+          healthcare recommendations.
+
+        </p>
+
+
+        <div class="completion-list">
+
+          <div>
+
+            <span class="check">
+              ✓
+            </span>
+
+            Personal information
+
+          </div>
+
+          <div>
+
+            <span class="check">
+              ✓
+            </span>
+
+            Health information
+
+          </div>
+
+          <div>
+
+            <span class="check">
+              ✓
+            </span>
+
+            Emergency contact
+
+          </div>
+
+          <div>
+
+            <span class="pending-dot">
+            </span>
+
+            Add profile photo
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ACCOUNT SECURITY -->
+
+      <article class="side-card">
+
+        <div class="side-card-header simple">
+
+          <div>
+
+            <p class="section-label">
+              SECURITY
+            </p>
+
+            <h3>
+              Account Security
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="security-list">
+
+
+          <button type="button">
+
+            <div class="security-icon">
+
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="5"
+                  y="10"
+                  width="14"
+                  height="10"
+                  rx="2">
+                </rect>
+
+                <path
+                  d="M8 10V7a4 4 0 0 1 8 0v3">
+                </path>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <strong>
+                Change Password
+              </strong>
+
+              <span>
+                Update account password
+              </span>
+
+            </div>
+
+            <svg
+              class="chevron"
+              viewBox="0 0 24 24">
+
+              <path d="m9 18 6-6-6-6"></path>
+
+            </svg>
+
+          </button>
+
+
+          <button type="button">
+
+            <div class="security-icon">
+
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3 4 6v5
+                     c0 5 3.4 8 8 10
+                     4.6-2 8-5 8-10V6z">
+                </path>
+
+                <path
+                  d="m9 12 2 2 4-4">
+                </path>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <strong>
+                Privacy & Security
+              </strong>
+
+              <span>
+                Manage privacy settings
+              </span>
+
+            </div>
+
+            <svg
+              class="chevron"
+              viewBox="0 0 24 24">
+
+              <path d="m9 18 6-6-6-6"></path>
+
+            </svg>
+
+          </button>
+
+
+          <button type="button">
+
+            <div class="security-icon">
+
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+              </svg>
+
+            </div>
+
+            <div>
+
+              <strong>
+                Login Activity
+              </strong>
+
+              <span>
+                Review active sessions
+              </span>
+
+            </div>
+
+            <svg
+              class="chevron"
+              viewBox="0 0 24 24">
+
+              <path d="m9 18 6-6-6-6"></path>
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </article>
+
+
+      <!-- PRIVACY -->
+
+      <article class="privacy-card">
+
+        <div class="privacy-icon">
+
+          <svg viewBox="0 0 24 24">
+
+            <rect
+              x="5"
+              y="10"
+              width="14"
+              height="10"
+              rx="2">
+            </rect>
+
+            <path
+              d="M8 10V7a4 4 0 0 1 8 0v3">
+            </path>
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Private & Secure
+          </strong>
+
+          <p>
+            Your personal and medical information
+            is protected with secure access controls.
+          </p>
+
+        </div>
+
+      </article>
+
+    </aside>
+
+  </section>
+
+</div>
+            </div>
+
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>Age</h3>
+                <p>{{patient.age}}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Gender</h3>
+                <p>{{patient.gender}}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Phone</h3>
+                <p>{{patient.phone}}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Blood Group</h3>
+                <p>{{patient.bloodGroup}}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Height</h3>
+                <p>{{patient.height}}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Weight</h3>
+                <p>{{patient.weight}}</p>
+            </div>
+
+            <div class="info-box full-width">
+                <h3>Medical History</h3>
+                <p>{{patient.medicalHistory}}</p>
+            </div>
+
+            <div class="info-box full-width">
+                <h3>Allergies</h3>
+                <p>{{patient.allergies}}</p>
+            </div>
+
+            <div class="info-box full-width">
+                <h3>Current Medications</h3>
+                <p>{{patient.medications}}</p>
+            </div>
+
+            <div class="info-box full-width">
+                <h3>Emergency Contact</h3>
+                <p>{{patient.emergencyContact}}</p>
+                <small>{{patient.emergencyPhone}}</small>
+            </div>
+
+        </div>
+
+        <button class="edit-btn">
+            Edit Profile
+        </button>
+
+    </div>
+
+</div>

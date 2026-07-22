@@ -1,0 +1,83 @@
+<section class="verification-card">
+
+  <div class="header">
+
+    <div>
+
+      <p>
+        VERIFICATION CENTER
+      </p>
+
+      <h2>
+        Doctor Approvals
+      </h2>
+
+    </div>
+
+    <span class="pending-count">
+      {{ doctors.length }} Requests
+    </span>
+
+  </div>
+
+  <article
+    class="doctor"
+    *ngFor="let doctor of doctors">
+
+    <div class="doctor-icon">
+      🩺
+    </div>
+
+    <div class="doctor-info">
+
+      <h3>
+        {{ doctor.name }}
+      </h3>
+
+      <p>
+        {{ doctor.specialty }} •
+        {{ doctor.experience }}
+      </p>
+
+      <small>
+        License: {{ doctor.license }}
+      </small>
+
+    </div>
+
+    <div
+      class="actions"
+      *ngIf="doctor.status === 'Pending'">
+
+      <button
+        type="button"
+        class="approve"
+        (click)="approve(doctor)">
+
+        ✓
+
+      </button>
+
+      <button
+        type="button"
+        class="reject"
+        (click)="reject(doctor)">
+
+        ✕
+
+      </button>
+
+    </div>
+
+    <span
+      *ngIf="doctor.status !== 'Pending'"
+      class="result"
+      [ngClass]="doctor.status.toLowerCase()">
+
+      {{ doctor.status }}
+
+    </span>
+
+  </article>
+
+</section>

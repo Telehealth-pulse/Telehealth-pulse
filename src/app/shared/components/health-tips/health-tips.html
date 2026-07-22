@@ -1,0 +1,148 @@
+<section class="dashboard-card tips-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <div class="eyebrow">
+
+        <span class="eyebrow-icon">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M8.5 14.5A7 7 0 1 1 15.5 14.5C14.5 15.3 14 16 14 18h-4c0-2-.5-2.7-1.5-3.5Z"></path>
+          </svg>
+
+        </span>
+
+        PERSONALIZED FOR YOU
+
+      </div>
+
+      <h2>Health Tips</h2>
+
+      <p>Simple habits for better everyday health.</p>
+
+    </div>
+
+
+    <span class="tip-counter">
+      {{ currentTipIndex + 1 }} / {{ tips.length }}
+    </span>
+
+  </div>
+
+
+  <div class="featured-tip">
+
+    <div class="tip-icon">
+
+      @switch (currentTip.category) {
+
+        @case ('Hydration') {
+
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"></path>
+          </svg>
+
+        }
+
+        @case ('Nutrition') {
+
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21c5 0 8-4 8-9H4c0 5 3 9 8 9Z"></path>
+            <path d="M7 8c1-3 3-5 5-5s4 2 5 5"></path>
+          </svg>
+
+        }
+
+        @case ('Fitness') {
+
+          <svg viewBox="0 0 24 24">
+            <path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"></path>
+          </svg>
+
+        }
+
+        @default {
+
+          <svg viewBox="0 0 24 24">
+            <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path>
+          </svg>
+
+        }
+
+      }
+
+    </div>
+
+
+    <div class="tip-content">
+
+      <span class="category">
+        {{ currentTip.category }}
+      </span>
+
+      <h3>
+        {{ currentTip.title }}
+      </h3>
+
+      <p>
+        {{ currentTip.description }}
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="tip-navigation">
+
+    <button
+      type="button"
+      aria-label="Previous health tip"
+      (click)="previousTip()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+
+    </button>
+
+
+    <div class="tip-dots">
+
+      @for (
+        tip of tips;
+        track tip.title;
+        let i = $index
+      ) {
+
+        <button
+          type="button"
+          class="dot"
+          [class.active]="i === currentTipIndex"
+          (click)="selectTip(i)"
+          [attr.aria-label]="'View health tip ' + (i + 1)">
+        </button>
+
+      }
+
+    </div>
+
+
+    <button
+      type="button"
+      aria-label="Next health tip"
+      (click)="nextTip()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+
+    </button>
+
+  </div>
+
+</section>

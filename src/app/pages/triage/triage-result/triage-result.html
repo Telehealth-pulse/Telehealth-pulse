@@ -1,0 +1,336 @@
+<div class="triage-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-icon">✦</span>
+        AI HEALTH ANALYSIS
+      </div>
+
+      <h1>Your Triage Results</h1>
+
+      <p>
+        Our AI has analyzed your submitted health information
+        and generated the following assessment.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        class="secondary-button"
+        routerLink="/patient-dashboard">
+        Back to Dashboard
+      </button>
+
+      <button
+        class="primary-button"
+        routerLink="/intake">
+        New Assessment
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ASSESSMENT COMPLETE BANNER -->
+  <section class="assessment-banner">
+
+    <div class="status-icon">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 3 3.5 6.5v5c0 5.2 3.6 8.3 8.5 9.5
+             4.9-1.2 8.5-4.3 8.5-9.5v-5L12 3Z">
+        </path>
+        <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+      </svg>
+    </div>
+
+    <div class="banner-content">
+      <span>Assessment Complete</span>
+
+      <h2>AI analysis completed successfully</h2>
+
+      <p>
+        Assessment ID:
+        <strong>{{ assessmentId }}</strong>
+
+        <span class="separator">•</span>
+
+        {{ assessmentTime }}
+      </p>
+    </div>
+
+    <div class="secure-badge">
+      <span class="secure-dot"></span>
+      Secure Analysis
+    </div>
+
+  </section>
+
+
+  <!-- TOP METRICS -->
+  <section class="metrics-grid">
+
+    <article
+      class="metric-card"
+      *ngFor="let metric of metrics"
+      [ngClass]="metric.type">
+
+      <div class="metric-top">
+        <span>{{ metric.label }}</span>
+        <div class="metric-indicator"></div>
+      </div>
+
+      <strong>{{ metric.value }}</strong>
+
+      <p>{{ metric.description }}</p>
+
+    </article>
+
+  </section>
+
+
+  <!-- MAIN CONTENT -->
+  <section class="main-grid">
+
+    <!-- LEFT -->
+    <div class="left-column">
+
+      <!-- AI RECOMMENDATION -->
+      <article class="content-card recommendation-card">
+
+        <div class="card-header">
+
+          <div class="icon-box lavender">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z">
+              </path>
+              <path d="M9 22h6"></path>
+              <path d="M9 15h6"></path>
+            </svg>
+          </div>
+
+          <div>
+            <p class="eyebrow-text">AI CLINICAL INSIGHT</p>
+            <h2>Health Recommendation</h2>
+          </div>
+
+        </div>
+
+        <div class="recommendation-highlight">
+          <div class="recommendation-line"></div>
+
+          <p>
+            {{ recommendation }}
+          </p>
+        </div>
+
+        <p class="ai-description">
+          {{ aiInsight }}
+        </p>
+
+        <div class="ai-footer">
+          <span class="ai-badge">AI Generated</span>
+          <span>Confidence {{ confidence }}%</span>
+        </div>
+
+      </article>
+
+
+      <!-- DETECTED SYMPTOMS -->
+      <article class="content-card">
+
+        <div class="card-header">
+
+          <div class="icon-box mint">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 12h4l2-5 4 10 2-5h4"></path>
+            </svg>
+          </div>
+
+          <div>
+            <p class="eyebrow-text">ASSESSMENT DATA</p>
+            <h2>Detected Symptoms</h2>
+          </div>
+
+        </div>
+
+        <div class="symptoms-list">
+
+          <div
+            class="symptom-chip"
+            *ngFor="let symptom of symptoms">
+
+            <span class="check-icon">✓</span>
+
+            {{ symptom }}
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- NEXT STEPS -->
+      <article class="content-card">
+
+        <div class="card-header">
+
+          <div class="icon-box teal">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12l4 4L19 6"></path>
+            </svg>
+          </div>
+
+          <div>
+            <p class="eyebrow-text">CARE GUIDANCE</p>
+            <h2>Recommended Next Steps</h2>
+          </div>
+
+        </div>
+
+        <div class="steps-list">
+
+          <div
+            class="step-item"
+            *ngFor="let step of recommendedNextSteps; let i = index">
+
+            <div class="step-number">
+              {{ i + 1 }}
+            </div>
+
+            <p>{{ step }}</p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- RIGHT -->
+    <div class="right-column">
+
+      <!-- RISK ASSESSMENT -->
+      <article class="content-card risk-summary">
+
+        <p class="eyebrow-text">TRIAGE PRIORITY</p>
+
+        <h2>Risk Assessment</h2>
+
+        <div class="risk-score">
+
+          <div class="risk-circle">
+            <strong>{{ urgencyScore }}</strong>
+            <span>/100</span>
+          </div>
+
+        </div>
+
+        <div class="risk-level">
+          <span class="risk-dot"></span>
+          {{ risk }} Risk
+        </div>
+
+        <p class="risk-tier">
+          {{ emergencyTier }}
+        </p>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="urgencyScore">
+          </div>
+        </div>
+
+        <div class="progress-labels">
+          <span>Low</span>
+          <span>Moderate</span>
+          <span>High</span>
+        </div>
+
+      </article>
+
+
+      <!-- RISK INDICATORS -->
+      <article class="content-card">
+
+        <div class="card-header compact">
+          <div>
+            <p class="eyebrow-text">DETECTED SIGNALS</p>
+            <h2>Risk Indicators</h2>
+          </div>
+        </div>
+
+        <div class="risk-indicators">
+
+          <div
+            class="risk-indicator"
+            *ngFor="let indicator of riskIndicators">
+
+            <span class="warning-icon">!</span>
+
+            <p>{{ indicator }}</p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PATIENT -->
+      <article class="content-card patient-card">
+
+        <p class="eyebrow-text">PATIENT</p>
+
+        <div class="patient-info">
+
+          <div class="patient-avatar">
+            {{ patientName.charAt(0) }}
+          </div>
+
+          <div>
+            <h3>{{ patientName }}</h3>
+            <p>Assessment completed today</p>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- DISCLAIMER -->
+  <section class="medical-disclaimer">
+
+    <div class="disclaimer-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5"></path>
+        <path d="M12 8h.01"></path>
+      </svg>
+    </div>
+
+    <div>
+      <strong>Important medical disclaimer</strong>
+
+      <p>
+        This AI-generated assessment is for informational and
+        triage-support purposes only. It is not a medical diagnosis
+        and should not replace evaluation by a qualified healthcare
+        professional. If you are experiencing a medical emergency,
+        seek immediate emergency care.
+      </p>
+    </div>
+
+  </section>
+
+</div>
